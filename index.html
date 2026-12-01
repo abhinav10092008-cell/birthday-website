@@ -302,6 +302,20 @@ function makeHeart(){
 if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
   setInterval(makeHeart,1300);
 }
+  
+function goToPage(pageNumber) {
+  document.querySelectorAll('.screen').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  const targetPage = document.getElementById('page' + pageNumber);
+
+  if (targetPage) {
+    targetPage.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+}
+
 </script>
 </body>
 </html>
