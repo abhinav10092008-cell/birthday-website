@@ -130,34 +130,48 @@ audio{width:100%;margin:8px 0}
     <div class="center eyebrow">Memories made brighter by you</div>
     <h2 class="page-heading">A little photo album 📸</h2>
     <p class="page-sub">Add four favourite pictures. Tap “Choose photo” in each frame to select an image from your phone or laptop.</p>
-    <div class="gallery">
-      <div class="photo-card" style="--tilt:-1.5deg">
-        <div class="photo-frame"><img alt="Memory photo one"><div class="photo-placeholder"><span>🌷</span>Your photo goes here</div></div>
-        <label>Memory 01<input type="file" accept="image/*" onchange="showPhoto(this)"></label>
-      </div>
-      <div class="photo-card" style="--tilt:1.5deg">
-        <div class="photo-frame"><img alt="Memory photo two"><div class="photo-placeholder"><span>🦋</span>Your photo goes here</div></div>
-        <label>Memory 02<input type="file" accept="image/*" onchange="showPhoto(this)"></label>
-      </div>
-      <div class="photo-card" style="--tilt:1deg">
-        <div class="photo-frame"><img alt="Memory photo three"><div class="photo-placeholder"><span>🌸</span>Your photo goes here</div></div>
-        <label>Memory 03<input type="file" accept="image/*" onchange="showPhoto(this)"></label>
-      </div>
-      <div class="photo-card" style="--tilt:-1deg">
-        <div class="photo-frame"><img alt="Memory photo four"><div class="photo-placeholder"><span>💗</span>Your photo goes here</div></div>
-        <label>Memory 04<input type="file" accept="image/*" onchange="showPhoto(this)"></label>
-      </div>
+   <div class="gallery">
+  <div class="photo-card" style="--tilt:-1.5deg">
+    <div class="photo-frame">
+      <img src="Images/1.jpg.jpeg" alt="Memory photo one" style="display:block">
     </div>
+    <label>Memory 01</label>
+  </div>
+
+  <div class="photo-card" style="--tilt:1.5deg">
+    <div class="photo-frame">
+      <img src="Images/2.jpg.jpeg" alt="Memory photo two" style="display:block">
+    </div>
+    <label>Memory 02</label>
+  </div>
+
+  <div class="photo-card" style="--tilt:1deg">
+    <div class="photo-frame">
+      <img src="Images/3.jpg.jpeg" alt="Memory photo three" style="display:block">
+    </div>
+    <label>Memory 03</label>
+  </div>
+
+  <div class="photo-card" style="--tilt:-1deg">
+    <div class="photo-frame">
+      <img src="Images/4.jpg.jpeg" alt="Memory photo four" style="display:block">
+    </div>
+    <label>Memory 04</label>
+  </div>
+</div>
     <div class="center">
       <button class="btn secondary" id="specialToggle" onclick="toggleSpecial()">(1 more special photo) 💓</button>
     </div>
     <div class="special-area" id="specialArea">
       <h3 class="special-title">Happy Birthday Sadakkutna😍</h3>
-      <div class="photo-card" style="max-width:360px;margin:auto;transform:none">
-        <div class="photo-frame"><img alt="One more special photo"><div class="photo-placeholder"><span>🎀</span>Your special photo goes here</div></div>
-        <label>Our extra-special memory<input type="file" accept="image/*" onchange="showPhoto(this)"></label>
-      </div>
-    </div>
+     <div class="photo-card" style="max-width:360px;margin:auto;transform:none">
+  <div class="photo-frame">
+    <img src="Images/special.jpg.jpeg"
+         alt="One more special photo"
+         style="display:block">
+  </div>
+  <label>Our extra-special memory</label>
+</div>
     <div class="nav-row">
       <button class="btn secondary small" onclick="goToPage(2)">← Back</button>
       <button class="btn" onclick="goToPage(4)">Next →</button>
@@ -174,8 +188,11 @@ audio{width:100%;margin:8px 0}
     <div class="music-card">
       <div class="disc" id="disc"></div>
       <div class="song-title" id="songName">A melody for Bandariyaa 💓</div>
-      <audio id="audio" controls preload="none"></audio>
-      <label class="file-pick">Choose your Bollywood song
+      <audio id="audio" controls preload="metadata">
+  <source src="Music/WhatsApp Audio 2026-11-30 at 10.39.03 PM.mpeg" type="audio/mpeg">
+  Your browser does not support audio.
+</audio>
+     
         <input id="songFile" type="file" accept="audio/*">
       </label>
       <p class="tiny">Music plays after you choose a song. Use an audio file you have permission to share. The file is played in your browser and is not uploaded.</p>
@@ -221,9 +238,7 @@ document.getElementById('songFile').addEventListener('change',function(){
   if(audio.dataset.objectUrl)URL.revokeObjectURL(audio.dataset.objectUrl);
   const url=URL.createObjectURL(file);
   audio.src=url;audio.dataset.objectUrl=url;
-  document.getElementById('songName').textContent=file.name;
-  audio.play().catch(()=>{});
-});
+ 
 audio.addEventListener('play',()=>disc.classList.add('playing'));
 audio.addEventListener('pause',()=>disc.classList.remove('playing'));
 audio.addEventListener('ended',()=>disc.classList.remove('playing'));
