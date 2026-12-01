@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff1f6">
+<title>For Bandariyaa 💓 | Birthday Surprise</title>
+<style>
+:root{
+  --rose:#c85d86;--rose-dark:#984363;--blush:#fff1f6;--paper:#fffaf9;
+  --ink:#58394a;--muted:#916d7e;--line:#f0cad9;--gold:#d7a76b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;color:var(--ink);
+  font-family:Georgia,"Times New Roman",serif;
+  background:radial-gradient(ellipse at top left,#ffe0eb 0,transparent 45%),
+             linear-gradient(145deg,#fffaf8,#fff0f5 55%,#fff8f2);
+}
+button{font:inherit}
+.screen{display:none;min-height:100svh;padding:28px 18px 42px;align-items:center;justify-content:center}
+.screen.active{display:flex;animation:appear .55s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.wrap{width:min(900px,100%);margin:auto}
+.center{text-align:center}
+.eyebrow{font:600 10px/1.5 Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--rose-dark)}
+.hero-title{font-size:clamp(3.4rem,12vw,7.6rem);line-height:.88;letter-spacing:-.055em;font-weight:normal;margin:24px 0 20px;color:#9e456b;text-shadow:0 5px 22px #d77c9f26}
+.hero-title .script{display:block;font-style:italic;font-weight:normal;color:#d47c9d;letter-spacing:-.07em}
+.hero-title .birthday{display:block;font-size:.65em;letter-spacing:.12em;text-transform:uppercase;margin-top:15px;color:#75455c}
+.sparkle-line{color:#d49ab0;letter-spacing:.7em;font-size:18px;margin:18px 0}
+.subtitle{max-width:550px;margin:0 auto 28px;color:var(--muted);line-height:1.8;font-size:1.08rem}
+.btn{
+  border:0;border-radius:999px;padding:14px 27px;cursor:pointer;
+  background:linear-gradient(135deg,#c65b83,#a84670);color:white;
+  box-shadow:0 10px 25px #a8467030;transition:transform .2s,box-shadow .2s;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 13px 30px #a8467040}
+.btn.secondary{background:#fff;color:var(--rose-dark);border:1px solid var(--line);box-shadow:none}
+.btn.small{padding:11px 20px;font-size:.95rem}
+.hero-card{position:relative;padding:clamp(26px,6vw,62px) 18px;max-width:780px;margin:auto}
+.hero-card:before,.hero-card:after{content:"✿";position:absolute;color:#e5a9bf;font-size:35px;opacity:.75}
+.hero-card:before{top:0;left:5%}.hero-card:after{bottom:0;right:5%}
+.top-heart{font-size:25px;color:#d77c9f}
+.page-heading{font-size:clamp(2.4rem,8vw,4.5rem);font-weight:normal;color:#a64d73;text-align:center;margin:12px 0 10px}
+.page-sub{text-align:center;color:var(--muted);line-height:1.7;margin:0 auto 28px;max-width:600px}
+.letter{
+  max-width:730px;margin:24px auto 25px;padding:clamp(25px,6vw,52px);
+  border:1px solid var(--line);border-radius:26px;background:#ffffffd9;
+  box-shadow:0 18px 55px #9d4c6d12;text-align:center;
+  font-size:clamp(1.02rem,2.8vw,1.18rem);line-height:2;
+}
+.letter .greeting{font-size:clamp(1.9rem,6vw,3.1rem);font-style:italic;color:#b14e79;line-height:1.2;margin-bottom:22px}
+.signature{margin-top:26px;color:#a64d73;font-style:italic;font-size:1.25rem}
+.nav-row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:24px}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;max-width:690px;margin:28px auto}
+.photo-card{padding:10px 10px 15px;background:#fff;border:1px solid #f3dce5;border-radius:12px;box-shadow:0 10px 28px #70405212;transform:rotate(var(--tilt,0deg));}
+.photo-frame{aspect-ratio:4/4.5;position:relative;overflow:hidden;border-radius:7px;background:linear-gradient(145deg,#f9dce7,#fff1e8);display:grid;place-items:center}
+.photo-frame img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;display:none}
+.photo-placeholder{text-align:center;color:#a86c86;padding:14px;font-size:.95rem;line-height:1.7}
+.photo-placeholder span{display:block;font-size:2rem;margin-bottom:6px}
+.photo-card label{display:block;text-align:center;font:12px Arial,sans-serif;color:#93677b;margin-top:11px;cursor:pointer}
+.photo-card input{display:block;width:100%;font:11px Arial,sans-serif;margin-top:7px;color:#80576b}
+.special-area{max-width:520px;margin:28px auto 0;padding:24px 18px;border:1px dashed #d99ab2;border-radius:22px;background:#fff8fb;text-align:center;display:none;animation:appear .4s ease both}
+.special-area.show{display:block}
+.special-title{font-size:clamp(1.8rem,6vw,2.7rem);color:#b34f79;font-style:italic;margin:0 0 18px}
+.special-area .photo-frame{max-width:330px;margin:0 auto}
+.music-card{max-width:640px;margin:28px auto;background:#ffffffd9;border:1px solid var(--line);border-radius:25px;padding:clamp(24px,5vw,38px);text-align:center;box-shadow:0 16px 48px #9d4c6d12}
+.disc{height:105px;width:105px;border-radius:50%;margin:0 auto 18px;background:radial-gradient(circle,#fff 0 7%,#9e456b 8% 13%,#f4c3d4 14% 48%,#b85a80 49% 53%,#f6d5e0 54%);box-shadow:0 7px 22px #a64d7330}
+.disc.playing{animation:spin 4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.song-title{font-style:italic;color:#a64d73;font-size:1.25rem;margin:8px 0 16px}
+audio{width:100%;margin:8px 0}
+.file-pick{display:inline-block;margin:12px auto 0;font:13px Arial,sans-serif;color:#8d5e73}
+.file-pick input{display:block;max-width:100%;margin:9px auto}
+.tiny{font:12px/1.7 Arial,sans-serif;color:#9b7c8b}
+.footer{margin-top:34px;text-align:center;color:#b27b93;font-size:13px;line-height:1.8}
+.float-heart{position:fixed;bottom:-30px;pointer-events:none;z-index:9;animation:rise 6s linear forwards;opacity:.7}
+@keyframes rise{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+@media(max-width:520px){
+ .screen{padding:25px 14px 35px}
+ .gallery{gap:12px}
+ .photo-card{padding:7px 7px 12px}
+ .photo-card input{font-size:10px}
+ .letter{border-radius:20px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1: Birthday cover -->
+<section class="screen active" id="page1">
+  <div class="wrap center hero-card">
+    <div class="eyebrow">A little celebration made with love</div>
+    <div class="top-heart">♡ &nbsp; ✧ &nbsp; ♡</div>
+    <h1 class="hero-title"><span class="birthday">Happy Birthday</span><span class="script">Motuu jii</span></h1>
+    <div class="sparkle-line">✧ ✿ ✧</div>
+    <p class="subtitle">A little page full of love, smiles, memories and a special surprise made just for you. 💓</p>
+    <button class="btn" onclick="goToPage(2)">Open Your Surprise ✨</button>
+    <div class="footer">Made for your special day ♡</div>
+  </div>
+</section>
+
+<!-- PAGE 2: Personal birthday letter -->
+<section class="screen" id="page2">
+  <div class="wrap">
+    <div class="center eyebrow">A message just for you</div>
+    <h2 class="page-heading">A little note from my heart</h2>
+    <div class="letter">
+      <div class="greeting">To Sweetest Bandariyaa 💓</div>
+      May your birthday be as lovely as your heart and as bright as your smile.
+      I hope this new year of your life brings you endless reasons to laugh,
+      peaceful days, exciting little adventures, and dreams that come true.
+      <br><br>
+      Keep shining, keep smiling, and never forget how special you are.
+      You deserve all the happiness in the world. Happy Birthday! 🎂
+      <div class="signature">~from Bnaderr🐵</div>
+    </div>
+    <div class="nav-row">
+      <button class="btn secondary small" onclick="goToPage(1)">← Back</button>
+      <button class="btn" onclick="goToPage(3)">Next →</button>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 3: Four photos and optional special photo -->
+<section class="screen" id="page3">
+  <div class="wrap">
+    <div class="center eyebrow">Memories made brighter by you</div>
+    <h2 class="page-heading">A little photo album 📸</h2>
+    <p class="page-sub">Add four favourite pictures. Tap “Choose photo” in each frame to select an image from your phone or laptop.</p>
+    <div class="gallery">
+      <div class="photo-card" style="--tilt:-1.5deg">
+        <div class="photo-frame"><img alt="Memory photo one"><div class="photo-placeholder"><span>🌷</span>Your photo goes here</div></div>
+        <label>Memory 01<input type="file" accept="image/*" onchange="showPhoto(this)"></label>
+      </div>
+      <div class="photo-card" style="--tilt:1.5deg">
+        <div class="photo-frame"><img alt="Memory photo two"><div class="photo-placeholder"><span>🦋</span>Your photo goes here</div></div>
+        <label>Memory 02<input type="file" accept="image/*" onchange="showPhoto(this)"></label>
+      </div>
+      <div class="photo-card" style="--tilt:1deg">
+        <div class="photo-frame"><img alt="Memory photo three"><div class="photo-placeholder"><span>🌸</span>Your photo goes here</div></div>
+        <label>Memory 03<input type="file" accept="image/*" onchange="showPhoto(this)"></label>
+      </div>
+      <div class="photo-card" style="--tilt:-1deg">
+        <div class="photo-frame"><img alt="Memory photo four"><div class="photo-placeholder"><span>💗</span>Your photo goes here</div></div>
+        <label>Memory 04<input type="file" accept="image/*" onchange="showPhoto(this)"></label>
+      </div>
+    </div>
+    <div class="center">
+      <button class="btn secondary" id="specialToggle" onclick="toggleSpecial()">(1 more special photo) 💓</button>
+    </div>
+    <div class="special-area" id="specialArea">
+      <h3 class="special-title">Happy Birthday Sadakkutna😍</h3>
+      <div class="photo-card" style="max-width:360px;margin:auto;transform:none">
+        <div class="photo-frame"><img alt="One more special photo"><div class="photo-placeholder"><span>🎀</span>Your special photo goes here</div></div>
+        <label>Our extra-special memory<input type="file" accept="image/*" onchange="showPhoto(this)"></label>
+      </div>
+    </div>
+    <div class="nav-row">
+      <button class="btn secondary small" onclick="goToPage(2)">← Back</button>
+      <button class="btn" onclick="goToPage(4)">Next →</button>
+    </div>
+  </div>
+</section>
+
+<!-- PAGE 4: Song at the very end -->
+<section class="screen" id="page4">
+  <div class="wrap">
+    <div class="center eyebrow">One last little surprise</div>
+    <h2 class="page-heading">A song for you 🎶</h2>
+    <p class="page-sub">The sweetest ending to your birthday surprise. Choose a Bollywood romantic song from your device and press play.</p>
+    <div class="music-card">
+      <div class="disc" id="disc"></div>
+      <div class="song-title" id="songName">A melody for Bandariyaa 💓</div>
+      <audio id="audio" controls preload="none"></audio>
+      <label class="file-pick">Choose your Bollywood song
+        <input id="songFile" type="file" accept="audio/*">
+      </label>
+      <p class="tiny">Music plays after you choose a song. Use an audio file you have permission to share. The file is played in your browser and is not uploaded.</p>
+    </div>
+    <div class="nav-row">
+      <button class="btn secondary small" onclick="goToPage(3)">← Back to photos</button>
+      <button class="btn small" onclick="goToPage(1)">Replay surprise ↻</button>
+    </div>
+    <div class="footer">Once again, happy birthday, Bandariyaa! 💓<br>~from Bnaderr🐵</div>
+  </div>
+</section>
+
+<script>
+function goToPage(number){
+  document.querySelectorAll('.screen').forEach(page=>page.classList.remove('active'));
+  const target=document.getElementById('page'+number);
+  target.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function showPhoto(input){
+  const file=input.files&&input.files[0];
+  if(!file)return;
+  const card=input.closest('.photo-card');
+  const img=card.querySelector('.photo-frame img');
+  const placeholder=card.querySelector('.photo-placeholder');
+  if(img.dataset.objectUrl)URL.revokeObjectURL(img.dataset.objectUrl);
+  const url=URL.createObjectURL(file);
+  img.src=url;img.dataset.objectUrl=url;img.style.display='block';
+  placeholder.style.display='none';
+}
+function toggleSpecial(){
+  const area=document.getElementById('specialArea');
+  const button=document.getElementById('specialToggle');
+  const isOpen=area.classList.toggle('show');
+  button.textContent=isOpen?'Hide special photo ✕':'(1 more special photo) 💓';
+  if(isOpen)setTimeout(()=>area.scrollIntoView({behavior:'smooth',block:'center'}),80);
+}
+const audio=document.getElementById('audio');
+const disc=document.getElementById('disc');
+document.getElementById('songFile').addEventListener('change',function(){
+  const file=this.files&&this.files[0];
+  if(!file)return;
+  if(audio.dataset.objectUrl)URL.revokeObjectURL(audio.dataset.objectUrl);
+  const url=URL.createObjectURL(file);
+  audio.src=url;audio.dataset.objectUrl=url;
+  document.getElementById('songName').textContent=file.name;
+  audio.play().catch(()=>{});
+});
+audio.addEventListener('play',()=>disc.classList.add('playing'));
+audio.addEventListener('pause',()=>disc.classList.remove('playing'));
+audio.addEventListener('ended',()=>disc.classList.remove('playing'));
+function makeHeart(){
+  const heart=document.createElement('div');
+  heart.className='float-heart';heart.textContent=['♡','♥','✿'][Math.floor(Math.random()*3)];
+  heart.style.left=Math.random()*100+'vw';heart.style.fontSize=(14+Math.random()*18)+'px';
+  heart.style.color=['#d77c9f','#eaa1b9','#c77c9b'][Math.floor(Math.random()*3)];
+  document.body.appendChild(heart);setTimeout(()=>heart.remove(),6100);
+}
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(makeHeart,1300);
+</script>
+</body>
+</html>
