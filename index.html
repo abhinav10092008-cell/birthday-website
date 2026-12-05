@@ -355,6 +355,52 @@ function moveNoButton(){
   </div>
 </section>
 
+<!-- CAKE CELEBRATION PAGE -->
+<section class="screen" id="cakePage" onclick="cakeNext()">
+
+  <div class="cake-wrapper">
+
+    <h1 class="cake-heading">Make a Wish! 💗</h1>
+
+    <p id="cakeMessage">
+      A little cake, a little happiness 🎂
+      <br>Tap anywhere to blow the candle!
+    </p>
+
+    <div class="cake-scene">
+
+      <div class="cake-visual" id="cakeVisual">
+
+        <div class="cake-plate"></div>
+
+        <div class="cake-body">
+          <div class="cake-top"></div>
+          <div class="cake-icing"></div>
+
+          <div class="cake-decor">♥ ♥ ♥</div>
+        </div>
+
+        <div class="candle">
+          <div class="flame" id="cakeFlame"></div>
+        </div>
+
+      </div>
+
+      <div class="cake-slice" id="cakeSlice">
+        🍰
+      </div>
+
+    </div>
+
+    <p class="cake-hint" id="cakeHint">
+      Click anywhere to continue ✨
+    </p>
+
+  </div>
+
+</section>
+
+
 <section class="screen" id="page1">
   <div class="wrap center hero-card">
     <div class="eyebrow">Ek Chota saa toofa meri tarf see....😘</div>
@@ -709,6 +755,236 @@ function moveNoButton() {
 
   button.style.top =
     Math.random() * Math.max(0, maxY) + "px";
+}
+
+
+/* ===== CAKE CLICK SEQUENCE ===== */
+
+let cakeStep = 0;
+
+function cakeNext() {
+
+  const page = document.getElementById("cakePage");
+  const message = document.getElementById("cakeMessage");
+  const hint = document.getElementById("cakeHint");
+
+  if (cakeStep === 0) {
+
+    page.classList.add("candle-out");
+
+    message.textContent = "Yay! Your wish is on its way! 💗";
+    hint.textContent = "Tap again to see your cake from above ✨";
+
+  }
+
+  else if (cakeStep === 1) {
+
+    page.classList.add("top-view");
+
+    message.textContent = "A beautiful cake, just for you! 🎂";
+    hint.textContent = "Tap again to cut your cake 🍰";
+
+  }
+
+  else if (cakeStep === 2) {
+
+    page.classList.add("cake-cut");
+
+    message.textContent = "One sweet slice of happiness! 💕";
+    hint.textContent = "One last tap for your birthday surprise! ✨";
+
+  }
+
+  else if (cakeStep === 3) {
+
+    showScreen("page1");
+    cakeStep = 0;
+    return;
+
+  }
+
+  cakeStep++;
+}
+
+
+/* ===== CAKE CELEBRATION ===== */
+
+#cakePage {
+  background: linear-gradient(135deg, #fff0f5, #ffe0eb, #fff5f8);
+  min-height: 100vh;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  padding: 25px;
+}
+
+#cakePage.active {
+  display: flex;
+}
+
+.cake-wrapper {
+  width: 100%;
+  max-width: 600px;
+}
+
+.cake-heading {
+  color: #b34e79;
+  font-family: Georgia, serif;
+  font-size: clamp(30px, 7vw, 48px);
+}
+
+#cakeMessage {
+  color: #99516f;
+  font-size: 19px;
+  line-height: 1.6;
+}
+
+.cake-scene {
+  height: 300px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 900px;
+}
+
+.cake-visual {
+  width: 280px;
+  height: 230px;
+  position: relative;
+  transition: transform 1s ease;
+  transform-style: preserve-3d;
+}
+
+.cake-plate {
+  position: absolute;
+  bottom: 20px;
+  left: 10px;
+  width: 260px;
+  height: 25px;
+  background: #e7a6bd;
+  border-radius: 50%;
+  box-shadow: 0 8px 15px #b85b7b44;
+}
+
+.cake-body {
+  position: absolute;
+  bottom: 40px;
+  left: 35px;
+  width: 210px;
+  height: 115px;
+  background: linear-gradient(90deg, #d982a2, #f4b6cb, #d982a2);
+  border-radius: 12px 12px 25px 25px;
+  box-shadow: 0 10px 15px #b85b7b33;
+}
+
+.cake-top {
+  position: absolute;
+  top: -30px;
+  left: 0;
+  width: 210px;
+  height: 65px;
+  border-radius: 50%;
+  background: #ffe0eb;
+  border: 5px solid #e99bb7;
+}
+
+.cake-icing {
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 210px;
+  height: 28px;
+  background: #fff0f5;
+  border-radius: 50%;
+}
+
+.cake-decor {
+  position: absolute;
+  top: 48px;
+  width: 100%;
+  text-align: center;
+  color: #fff4f8;
+  letter-spacing: 13px;
+  font-size: 18px;
+}
+
+.candle {
+  position: absolute;
+  top: 2px;
+  left: 130px;
+  width: 13px;
+  height: 65px;
+  background: repeating-linear-gradient(
+    45deg,
+    #fff 0px,
+    #fff 7px,
+    #e98cad 7px,
+    #e98cad 12px
+  );
+  border-radius: 4px;
+  z-index: 3;
+}
+
+.flame {
+  position: absolute;
+  top: -28px;
+  left: 1px;
+  width: 12px;
+  height: 22px;
+  background: #ffae42;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow: 0 0 18px #ffae42;
+  transition: opacity .4s;
+}
+
+#cakePage.candle-out .flame {
+  opacity: 0;
+}
+
+#cakePage.top-view .cake-visual {
+  transform: rotateX(55deg) scale(1.15);
+}
+
+.cake-slice {
+  position: absolute;
+  right: 5px;
+  top: 65px;
+  font-size: 0;
+  opacity: 0;
+  transition: all 1s ease;
+}
+
+#cakePage.cake-cut .cake-slice {
+  font-size: 75px;
+  opacity: 1;
+  transform: translate(35px, -15px) rotate(12deg);
+}
+
+#cakePage.cake-cut .cake-visual {
+  transform: rotateX(55deg) scale(.9) translateX(-20px);
+}
+
+.cake-hint {
+  color: #c05a83;
+  font-size: 15px;
+  animation: cakePulse 1.5s infinite;
+}
+
+@keyframes cakePulse {
+  50% {
+    opacity: .55;
+  }
+}
+
+@media(max-width: 450px) {
+  .cake-scene {
+    transform: scale(.85);
+  }
 }
 
 </script>
