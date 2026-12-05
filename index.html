@@ -601,7 +601,7 @@ function showScreen(screenId){
 /* ===== LIVE AGE COUNTER ===== */
 
 function updateAge() {
-  const birthDate = new Date("2008-09-10T00:00:00");
+  const birthDate = new Date("2009-12-17T00:00:00");
   const now = new Date();
 
   let years = now.getFullYear() - birthDate.getFullYear();
@@ -643,7 +643,9 @@ updateAge();
 /* ===== NO BUTTON MOVEMENT ===== */
 
 function moveNoButton() {
-  const button = document.getElementById("noBtn");
+
+function moveNoButton() {
+  const button = document.getElementById("noButton");
 
   if (!button) return;
 
@@ -651,8 +653,13 @@ function moveNoButton() {
   const maxY = window.innerHeight - button.offsetHeight;
 
   button.style.position = "fixed";
-  button.style.left = Math.random() * Math.max(0, maxX) + "px";
-  button.style.top = Math.random() * Math.max(0, maxY) + "px";
+  button.style.zIndex = "9999";
+
+  button.style.left =
+    Math.random() * Math.max(0, maxX) + "px";
+
+  button.style.top =
+    Math.random() * Math.max(0, maxY) + "px";
 }
 
 </script>
