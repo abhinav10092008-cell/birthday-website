@@ -85,12 +85,346 @@ audio{width:100%;margin:8px 0}
  .letter{border-radius:20px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+
+/* NEW COUNTDOWN, AGE AND QUESTION PAGES */
+
+.countdown-box,.age-box,.question-box{
+  max-width:650px;
+  width:100%;
+  margin:25px auto;
+  padding:35px 20px;
+  background:#ffffffdf;
+  border:1px solid var(--line);
+  border-radius:25px;
+  text-align:center;
+  box-shadow:0 15px 45px #9d4c6d15;
+}
+
+.timer-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  margin:30px 0;
+}
+
+.timer-unit{
+  background:#fff1f6;
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:18px 5px;
+}
+
+.timer-number{
+  display:block;
+  font-size:clamp(1.7rem,5vw,2.8rem);
+  color:#a64d73;
+}
+
+.timer-label{
+  font:11px Arial,sans-serif;
+  color:#916d7e;
+  text-transform:uppercase;
+}
+
+.age-details{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin:25px 0;
+}
+
+.age-item{
+  padding:16px 8px;
+  background:#fff1f6;
+  border-radius:14px;
+}
+
+.age-item strong{
+  display:block;
+  color:#a64d73;
+  font-size:1.8rem;
+}
+
+.age-item span{
+  font:12px Arial,sans-serif;
+  color:#916d7e;
+}
+
+.question-actions{
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:25px;
+  min-height:160px;
+  margin-top:20px;
+}
+
+#noButton{
+  position:absolute;
+  left:55%;
+  top:65px;
+  transition:left .15s,top .15s;
+}
+
+#yesButton{
+  position:relative;
+  z-index:2;
+}
+
+@media(max-width:450px){
+  .timer-grid{grid-template-columns:repeat(2,1fr)}
+  .age-details{grid-template-columns:repeat(2,1fr)}
+}
+
+// ===== NEW BIRTHDAY COUNTDOWN =====
+
+let now = new Date();
+let birthdayYear = now.getFullYear();
+let birthdayTarget = new Date(birthdayYear, 11, 17, 0, 0, 0);
+
+if(now >= birthdayTarget){
+  birthdayTarget = new Date(birthdayYear + 1, 11, 17, 0, 0, 0);
+}
+
+function updateCountdown(){
+  const remaining = Math.max(0, birthdayTarget - new Date());
+
+  const days = Math.floor(remaining / 86400000);
+  const hours = Math.floor((remaining % 86400000) / 3600000);
+  const minutes = Math.floor((remaining % 3600000) / 60000);
+  const seconds = Math.floor((remaining % 60000) / 1000);
+
+  document.getElementById('cdDays').textContent = days;
+  document.getElementById('cdHours').textContent = hours;
+  document.getElementById('cdMinutes').textContent = minutes;
+  document.getElementById('cdSeconds').textContent = seconds;
+
+  if(remaining <= 0){
+    document.getElementById('countdownMessage').textContent =
+      "Happy Birthday! Your special moment is here! 🎂💓";
+
+    document.getElementById('countdownNext').disabled = false;
+  }
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+
+// ===== PAGE NAVIGATION =====
+
+function showScreen(screenId){
+  document.querySelectorAll('.screen').forEach(page=>{
+    page.classList.remove('active');
+  });
+
+  const page = document.getElementById(screenId);
+
+  if(page){
+    page.classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+}
+
+
+// ===== TIME ON EARTH CALCULATOR =====
+
+function updateAge(){
+  const birth = new Date(2009, 11, 17, 7, 20, 0);
+  const current = new Date();
+
+  if(current < birth) return;
+
+  let cursor = new Date(birth);
+
+  let years = current.getFullYear() - cursor.getFullYear();
+  cursor.setFullYear(cursor.getFullYear() + years);
+
+  if(cursor > current){
+    years--;
+    cursor = new Date(birth);
+    cursor.setFullYear(cursor.getFullYear() + years);
+  }
+
+  let months = 0;
+
+  while(true){
+    const next = new Date(cursor);
+    next.setMonth(next.getMonth() + 1);
+
+    if(next > current) break;
+
+    cursor = next;
+    months++;
+  }
+
+  let remaining = current - cursor;
+
+  const days = Math.floor(remaining / 86400000);
+  remaining %= 86400000;
+
+  const hours = Math.floor(remaining / 3600000);
+  remaining %= 3600000;
+
+  const minutes = Math.floor(remaining / 60000);
+  const seconds = Math.floor((remaining % 60000) / 1000);
+
+  document.getElementById('ageYears').textContent = years;
+  document.getElementById('ageMonths').textContent = months;
+  document.getElementById('ageDays').textContent = days;
+  document.getElementById('ageHours').textContent = hours;
+  document.getElementById('ageMinutes').textContent = minutes;
+  document.getElementById('ageSeconds').textContent = seconds;
+}
+
+updateAge();
+setInterval(updateAge, 1000);
+
+
+// ===== NO BUTTON MOVEMENT =====
+
+function moveNoButton(){
+  const button = document.getElementById('noButton');
+  const area = document.getElementById('questionActions');
+
+  const maxX = Math.max(0, area.clientWidth - button.offsetWidth - 10);
+  const maxY = Math.max(0, area.clientHeight - button.offsetHeight - 10);
+
+  const yes = document.getElementById('yesButton');
+
+  let x, y, attempts = 0;
+
+  do{
+    x = 5 + Math.random() * Math.max(0, maxX - 5);
+    y = 5 + Math.random() * Math.max(0, maxY - 5);
+    attempts++;
+  }while(
+    attempts < 30 &&
+    Math.abs(x + button.offsetWidth/2 -
+      (yes.offsetLeft + yes.offsetWidth/2)) < 100 &&
+    Math.abs(y - yes.offsetTop) < 65
+  );
+
+  button.style.left = x + 'px';
+  button.style.top = y + 'px';
+}
+  
 </style>
 </head>
 <body>
 
-<!-- PAGE 1: Birthday cover -->
-<section class="screen active" id="page1">
+
+<!-- NEW PAGE 0: COUNTDOWN -->
+<section class="screen active" id="countdownPage">
+  <div class="wrap center">
+    <div class="eyebrow">Something special is waiting 💓</div>
+    <h1 class="page-heading">The Birthday Countdown</h1>
+
+    <div class="countdown-box">
+      <div class="top-heart">♡ ✧ ♡</div>
+      <h2 style="color:#a64d73;font-weight:normal">
+        Counting Every Moment...
+      </h2>
+
+      <div class="timer-grid">
+        <div class="timer-unit">
+          <strong class="timer-number" id="cdDays">00</strong>
+          <span class="timer-label">Days</span>
+        </div>
+        <div class="timer-unit">
+          <strong class="timer-number" id="cdHours">00</strong>
+          <span class="timer-label">Hours</span>
+        </div>
+        <div class="timer-unit">
+          <strong class="timer-number" id="cdMinutes">00</strong>
+          <span class="timer-label">Minutes</span>
+        </div>
+        <div class="timer-unit">
+          <strong class="timer-number" id="cdSeconds">00</strong>
+          <span class="timer-label">Seconds</span>
+        </div>
+      </div>
+
+      <p id="countdownMessage" class="subtitle">
+        Your special day is almost here! 💓
+      </p>
+
+      <button class="btn" id="countdownNext"
+        onclick="showScreen('agePage')" disabled>
+        Next →
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- NEW PAGE 1: TIME ON EARTH -->
+<section class="screen" id="agePage">
+  <div class="wrap center">
+    <div class="eyebrow">A beautiful journey began</div>
+    <h1 class="page-heading">Your Time on Earth 🌍</h1>
+
+    <div class="age-box">
+      <p class="page-sub">
+        Since 17 December 2009, at 7:20 AM
+      </p>
+
+      <div class="age-details">
+        <div class="age-item">
+          <strong id="ageYears">0</strong>
+          <span>Years</span>
+        </div>
+        <div class="age-item">
+          <strong id="ageMonths">0</strong>
+          <span>Months</span>
+        </div>
+        <div class="age-item">
+          <strong id="ageDays">0</strong>
+          <span>Days</span>
+        </div>
+        <div class="age-item">
+          <strong id="ageHours">0</strong>
+          <span>Hours</span>
+        </div>
+        <div class="age-item">
+          <strong id="ageMinutes">0</strong>
+          <span>Minutes</span>
+        </div>
+        <div class="age-item">
+          <strong id="ageSeconds">0</strong>
+          <span>Seconds</span>
+        </div>
+      </div>
+
+      <button class="btn" onclick="showScreen('questionPage')">
+        Next →
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- NEW PAGE 2: YES OR NO -->
+<section class="screen" id="questionPage">
+  <div class="wrap center">
+    <div class="question-box">
+      <h1 class="page-heading">Did you love me?</h1>
+
+      <div class="question-actions" id="questionActions">
+        <button class="btn" id="yesButton"
+          onclick="showScreen('page1')">
+          Yes 💓
+        </button>
+
+        <button class="btn secondary" id="noButton"
+          onclick="moveNoButton()">
+          No 🙈
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="page1">
   <div class="wrap center hero-card">
     <div class="eyebrow">Ek Chota saa toofa meri tarf see....😘</div>
     <div class="eyebrow"><h3>It's Your 4th B'day With me but you r not..💓(❁´◡`❁)</h3></div>
@@ -113,8 +447,10 @@ audio{width:100%;margin:8px 0}
     'Mathe pr lgakr choti si Bindi, Ankhen bhi Kamal liye Firte ho",
       "Vaise hi nazar hathti nhi tumsee, Aur Till walaa tum gaal liye Firtee Hooo..."</b>
       <br><br>
-      Keep shining, keep smiling, and never forget how special you are.
-      You deserve all the happiness in the world. Happy Birthday! 🎂
+   "Tu Bhagirati si chanchal"<br>"Main Alaknanda sa shant priya,"</br>
+      <br>"Jab Sangam ho Humara"</br>
+      <br>"Tu Bane Ganga or Main Tera Ghat Priye',,,</br>
+   </b> <h3>Happy Birthday! 🎂</h3>
       <div class="signature">~from Banderr🐵</div>
     </div>
     <div class="nav-row">
@@ -141,28 +477,28 @@ audio{width:100%;margin:8px 0}
     <div class="photo-frame">
       <img src="Images/2.jpg.jpeg" alt="Memory photo two" style="display:block">
     </div>
-    <label><b>Kuch aisa haal h mere Ghar ka,, Yha Namonishan nhi h tera , lekin BHARI rehti h Tanhai meri.</b></label>
+    <label><b>Kuch aisa haal h mere, Yha Namonishan nhi h tumhara, lekin BHARI rehti h Tanhai meri.</b></label>
   </div>
 
   <div class="photo-card" style="--tilt:1deg">
     <div class="photo-frame">
       <img src="Images/3.jpg.jpeg" alt="Memory photo three" style="display:block">
     </div>
-    <label><b>Main Tumhe itna Sochta hu ,Ki tum mujhe Dikhai dene lgte hoo,,</b></label>
+    <label><b>Main Tumhe itna Sochta hu, Ki tum mujhe Dikhai dene lgte hoo,,</b></label>
   </div>
 
   <div class="photo-card" style="--tilt:-1deg">
     <div class="photo-frame">
       <img src="Images/4.jpg.jpeg" alt="Memory photo four" style="display:block">
     </div>
-    <label><b>Tumhare Jane ke baad hum , Tujhse ki hui baaton se baat kiya krte h</b></label>
+    <label><b>Tumhare Jane ke baad hum, Tumse ki hui baaton se baat kiya krte h...😙😙</b></label>
   </div>
 </div>
     <div class="center">
       <button class="btn secondary" id="specialToggle" onclick="toggleSpecial()">(Special Photo 💓)</button>
     </div>
     <div class="special-area" id="specialArea">
-      <h3 class="special-title">Happy Birthday Sadakkutna😁</h3>
+      <h3 class="special-title">Happy Birthday Sadakkutna Jiii😁</h3>
      <div class="photo-card" style="max-width:360px;margin:auto;transform:none">
   <div class="photo-frame">
     <img src="Images/special.jpg.jpeg"
@@ -187,6 +523,7 @@ audio{width:100%;margin:8px 0}
     <div class="music-card">
       <div class="disc" id="disc"></div>
       <div class="song-title" id="songName">A melody for Zannat💓</div>
+      <input type="file" id="songFile" accept="audio/*" hidden>
       <audio id="audio" controls preload="metadata">
   <source src="Music/WhatsApp Audio 2026-11-30 at 10.39.03 PM.mpeg" type="audio/mpeg">
   Your browser does not support audio.
@@ -199,7 +536,7 @@ audio{width:100%;margin:8px 0}
       <button class="btn secondary small" onclick="goToPage(3)">← Back to photos</button>
       <button class="btn small" onclick="goToPage(1)">Replay surprise ↻</button>
     </div>
-    <div class="footer">Once again, happy birthday, Bandariyaa! 💓<br>~from Banderr🐵</div>
+    <div class="footer">Once again,Happy Birthday, Bandariyaa! 💓<br>~from Banderr🐵</div>
   </div>
 </section>
 
