@@ -601,32 +601,44 @@ function showScreen(screenId){
 /* ===== LIVE AGE COUNTER ===== */
 
 function updateAge() {
- const birthDate = new Date("2009-12-17T07:20:00");
-  const now = new Date();
+  const birth = new Date("2009-12-17T07:20:00");
+  const current = new Date();
 
-  let years = now.getFullYear() - birthDate.getFullYear();
-  let months = now.getMonth() - birthDate.getMonth();
-  let days = now.getDate() - birthDate.getDate();
+  if (current < birth) return;
 
-  if (days < 0) {
-    months--;
-    const previousMonth = new Date(
-      now.getFullYear(),
-      now.getMonth(),
-      0
-    );
-    days += previousMonth.getDate();
-  }
+  let cursor = new Date(birth);
 
-  if (months < 0) {
+  let years = current.getFullYear() - birth.getFullYear();
+  cursor.setFullYear(birth.getFullYear() + years);
+
+  if (cursor > current) {
     years--;
-    months += 12;
+    cursor = new Date(birth);
+    cursor.setFullYear(birth.getFullYear() + years);
   }
 
-  const elapsed = now - birthDate;
-  const hours = Math.floor(elapsed / 3600000) % 24;
-  const minutes = Math.floor(elapsed / 60000) % 60;
-  const seconds = Math.floor(elapsed / 1000) % 60;
+  let months = 0;
+
+  while (true) {
+    const next = new Date(cursor);
+    next.setMonth(next.getMonth() + 1);
+
+    if (next > current) break;
+
+    cursor = next;
+    months++;
+  }
+
+  let remaining = current - cursor;
+
+  const days = Math.floor(remaining / 86400000);
+  remaining %= 86400000;
+
+  const hours = Math.floor(remaining / 3600000);
+  remaining %= 3600000;
+
+  const minutes = Math.floor(remaining / 60000);
+  const seconds = Math.floor((remaining % 60000) / 1000);
 
   document.getElementById("ageYears").textContent = years;
   document.getElementById("ageMonths").textContent = months;
@@ -636,8 +648,8 @@ function updateAge() {
   document.getElementById("ageSeconds").textContent = seconds;
 }
 
-setInterval(updateAge, 1000);
 updateAge();
+setInterval(updateAge, 1000);
 
 
 /* ===== NO BUTTON MOVEMENT ===== */
