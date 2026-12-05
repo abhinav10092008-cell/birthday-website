@@ -184,7 +184,9 @@ audio{width:100%;margin:8px 0}
 
 const birthdayTarget = new Date(2026, 11, 17, 0, 0, 0);
 
-function updateCountdown(){
+
+  function updateCountdown(){
+   
   const now = new Date();
   const remaining = birthdayTarget.getTime() - now.getTime();
 
@@ -225,7 +227,11 @@ if(now >= birthdayTarget){
   birthdayTarget = new Date(birthdayYear + 1, 11, 17, 0, 0, 0);
 }
 
+const birthdayTarget = new Date(2026, 11, 17, 0, 0, 0);
+  
 function updateCountdown(){
+   updateCountdown();
+setInterval(updateCountdown, 1000);
   const remaining = Math.max(0, birthdayTarget - new Date());
 
   const days = Math.floor(remaining / 86400000);
@@ -685,6 +691,66 @@ function goToPage(pageNumber) {
 
   if (targetPage) {
     targetPage.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+}
+
+/* ===== BIRTHDAY COUNTDOWN FIX ===== */
+
+const birthdayTarget = new Date(2026, 11, 17, 0, 0, 0);
+
+function updateCountdown(){
+
+  const now = new Date();
+  const remaining = birthdayTarget - now;
+
+  const nextButton = document.getElementById("countdownNext");
+
+  if(remaining <= 0){
+
+    document.getElementById("cdDays").textContent = "00";
+    document.getElementById("cdHours").textContent = "00";
+    document.getElementById("cdMinutes").textContent = "00";
+    document.getElementById("cdSeconds").textContent = "00";
+
+    document.getElementById("countdownMessage").textContent =
+      "Happy Birthday! 🎂💓";
+
+    nextButton.disabled = false;
+    return;
+  }
+
+  document.getElementById("cdDays").textContent =
+    Math.floor(remaining / 86400000);
+
+  document.getElementById("cdHours").textContent =
+    Math.floor((remaining % 86400000) / 3600000);
+
+  document.getElementById("cdMinutes").textContent =
+    Math.floor((remaining % 3600000) / 60000);
+
+  document.getElementById("cdSeconds").textContent =
+    Math.floor((remaining % 60000) / 1000);
+
+  nextButton.disabled = true;
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+
+/* ===== SCREEN NAVIGATION ===== */
+
+function showScreen(screenId){
+
+  document.querySelectorAll(".screen").forEach(page=>{
+    page.classList.remove("active");
+  });
+
+  const target = document.getElementById(screenId);
+
+  if(target){
+    target.classList.add("active");
     window.scrollTo(0, 0);
   }
 }
