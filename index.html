@@ -471,131 +471,160 @@ function moveNoButton(){
   </div>
 </section>
 
+
 <script>
-function goToPage(number){
-  document.querySelectorAll('.screen').forEach(page=>{
-    page.classList.remove('active');
-  });
-
-  const target=document.getElementById('page'+number);
-  if(!target)return;
-
-  target.classList.add('active');
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-
-function showPhoto(input){
-  const file=input.files&&input.files[0];
-  if(!file)return;
-
-  const card=input.closest('.photo-card');
-  const img=card.querySelector('.photo-frame img');
-  const placeholder=card.querySelector('.photo-placeholder');
-
-  if(img.dataset.objectUrl){
-    URL.revokeObjectURL(img.dataset.objectUrl);
-  }
-
-  const url=URL.createObjectURL(file);
-  img.src=url;
-  img.dataset.objectUrl=url;
-  img.style.display='block';
-  placeholder.style.display='none';
-}
-
-function toggleSpecial(){
-  const area=document.getElementById('specialArea');
-  const button=document.getElementById('specialToggle');
-
-  const isOpen=area.classList.toggle('show');
-
-  button.textContent=isOpen
-    ?'Hide special photo ✕'
-    :'(1 more special photo) 💓';
-
-  if(isOpen){
-    setTimeout(()=>{
-      area.scrollIntoView({behavior:'smooth',block:'center'});
-    },80);
-  }
-}
-
-const audio=document.getElementById('audio');
-const disc=document.getElementById('disc');
-
-document.getElementById('songFile').addEventListener('change',function(){
-  const file=this.files&&this.files[0];
-  if(!file)return;
-
-  if(audio.dataset.objectUrl){
-    URL.revokeObjectURL(audio.dataset.objectUrl);
-  }
-
-  const url=URL.createObjectURL(file);
-  audio.src=url;
-  audio.dataset.objectUrl=url;
-
-  document.getElementById('songName').textContent=file.name;
-  audio.play().catch(()=>{});
-});
-
-audio.addEventListener('play',()=>{
-  disc.classList.add('playing');
-});
-
-audio.addEventListener('pause',()=>{
-  disc.classList.remove('playing');
-});
-
-audio.addEventListener('ended',()=>{
-  disc.classList.remove('playing');
-});
-
-function makeHeart(){
-  const heart=document.createElement('div');
-  heart.className='float-heart';
-  heart.textContent=['♡','♥','✿'][Math.floor(Math.random()*3)];
-
-  heart.style.left=Math.random()*100+'vw';
-  heart.style.fontSize=(14+Math.random()*18)+'px';
-
-  heart.style.color=['#d77c9f','#eaa1b9','#c77c9b'][Math.floor(Math.random()*3)];
-
-  document.body.appendChild(heart);
-  setTimeout(()=>heart.remove(),6100);
-}
-
-if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-  setInterval(makeHeart,1300);
-}
-  
-function goToPage(pageNumber) {
-  document.querySelectorAll('.screen').forEach(page => {
-    page.classList.remove('active');
-  });
-
-  const targetPage = document.getElementById('page' + pageNumber);
-
-  if (targetPage) {
-    targetPage.classList.add('active');
-    window.scrollTo(0, 0);
-  }
-}
 
 /* ===== SCREEN NAVIGATION ===== */
 
-function showScreen(screenId){
-
-  document.querySelectorAll(".screen").forEach(page=>{
+function showScreen(screenId) {
+  document.querySelectorAll(".screen").forEach(page => {
     page.classList.remove("active");
   });
 
   const target = document.getElementById(screenId);
 
-  if(target){
+  if (target) {
     target.classList.add("active");
     window.scrollTo(0, 0);
   }
+}
+
+function goToPage(number) {
+  document.querySelectorAll(".screen").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  const target = document.getElementById("page" + number);
+
+  if (target) {
+    target.classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+
+/* ===== PHOTO UPLOAD ===== */
+
+function showPhoto(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+
+  const card = input.closest(".photo-card");
+  if (!card) return;
+
+  const img = card.querySelector(".photo-frame img");
+  const placeholder = card.querySelector(".photo-placeholder");
+
+  if (!img) return;
+
+  if (img.dataset.objectUrl) {
+    URL.revokeObjectURL(img.dataset.objectUrl);
+  }
+
+  const url = URL.createObjectURL(file);
+
+  img.src = url;
+  img.dataset.objectUrl = url;
+  img.style.display = "block";
+
+  if (placeholder) {
+    placeholder.style.display = "none";
+  }
+}
+
+/* ===== SPECIAL PHOTO ===== */
+
+function toggleSpecial() {
+  const area = document.getElementById("specialArea");
+  const button = document.getElementById("specialToggle");
+
+  if (!area || !button) return;
+
+  const isOpen = area.classList.toggle("show");
+
+  button.textContent = isOpen
+    ? "Hide special photo ✕"
+    : "(1 more special photo) 💓";
+
+  if (isOpen) {
+    setTimeout(() => {
+      area.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+    }, 80);
+  }
+}
+
+/* ===== MUSIC PLAYER ===== */
+
+const audio = document.getElementById("audio");
+const disc = document.getElementById("disc");
+const songFile = document.getElementById("songFile");
+
+if (songFile && audio) {
+  songFile.addEventListener("change", function () {
+    const file = this.files && this.files[0];
+    if (!file) return;
+
+    if (audio.dataset.objectUrl) {
+      URL.revokeObjectURL(audio.dataset.objectUrl);
+    }
+
+    const url = URL.createObjectURL(file);
+
+    audio.src = url;
+    audio.dataset.objectUrl = url;
+
+    const songName = document.getElementById("songName");
+
+    if (songName) {
+      songName.textContent = file.name;
+    }
+
+    audio.play().catch(() => {});
+  });
+}
+
+if (audio && disc) {
+  audio.addEventListener("play", () => {
+    disc.classList.add("playing");
+  });
+
+  audio.addEventListener("pause", () => {
+    disc.classList.remove("playing");
+  });
+
+  audio.addEventListener("ended", () => {
+    disc.classList.remove("playing");
+  });
+}
+
+/* ===== FLOATING HEARTS ===== */
+
+function makeHeart() {
+  const heart = document.createElement("div");
+
+  heart.className = "float-heart";
+  heart.textContent = ["♡", "♥", "✿"][
+    Math.floor(Math.random() * 3)
+  ];
+
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (14 + Math.random() * 18) + "px";
+
+  heart.style.color = [
+    "#d77c9f",
+    "#eaa1b9",
+    "#c77c9b"
+  ][Math.floor(Math.random() * 3)];
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6100);
+}
+
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  setInterval(makeHeart, 1300);
 }
 
 /* ===== LIVE AGE COUNTER ===== */
@@ -609,6 +638,7 @@ function updateAge() {
   let cursor = new Date(birth);
 
   let years = current.getFullYear() - birth.getFullYear();
+
   cursor.setFullYear(birth.getFullYear() + years);
 
   if (cursor > current) {
@@ -640,21 +670,28 @@ function updateAge() {
   const minutes = Math.floor(remaining / 60000);
   const seconds = Math.floor((remaining % 60000) / 1000);
 
-  document.getElementById("ageYears").textContent = years;
-  document.getElementById("ageMonths").textContent = months;
-  document.getElementById("ageDays").textContent = days;
-  document.getElementById("ageHours").textContent = hours;
-  document.getElementById("ageMinutes").textContent = minutes;
-  document.getElementById("ageSeconds").textContent = seconds;
+  const values = {
+    ageYears: years,
+    ageMonths: months,
+    ageDays: days,
+    ageHours: hours,
+    ageMinutes: minutes,
+    ageSeconds: seconds
+  };
+
+  for (const id in values) {
+    const element = document.getElementById(id);
+
+    if (element) {
+      element.textContent = values[id];
+    }
+  }
 }
 
 updateAge();
 setInterval(updateAge, 1000);
 
-
 /* ===== NO BUTTON MOVEMENT ===== */
-
-function moveNoButton() {
 
 function moveNoButton() {
   const button = document.getElementById("noButton");
@@ -675,5 +712,6 @@ function moveNoButton() {
 }
 
 </script>
+
 </body>
 </html>
