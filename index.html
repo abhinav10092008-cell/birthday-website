@@ -582,13 +582,6 @@ function goToPage(pageNumber) {
   }
 }
 
-
-
-
-
-
-
-
 /* ===== SCREEN NAVIGATION ===== */
 
 function showScreen(screenId){
@@ -603,6 +596,63 @@ function showScreen(screenId){
     target.classList.add("active");
     window.scrollTo(0, 0);
   }
+}
+
+/* ===== LIVE AGE COUNTER ===== */
+
+function updateAge() {
+  const birthDate = new Date("2008-09-10T00:00:00");
+  const now = new Date();
+
+  let years = now.getFullYear() - birthDate.getFullYear();
+  let months = now.getMonth() - birthDate.getMonth();
+  let days = now.getDate() - birthDate.getDate();
+
+  if (days < 0) {
+    months--;
+    const previousMonth = new Date(
+      now.getFullYear(),
+      now.getMonth(),
+      0
+    );
+    days += previousMonth.getDate();
+  }
+
+  if (months < 0) {
+    years--;
+    months += 12;
+  }
+
+  const elapsed = now - birthDate;
+  const hours = Math.floor(elapsed / 3600000) % 24;
+  const minutes = Math.floor(elapsed / 60000) % 60;
+  const seconds = Math.floor(elapsed / 1000) % 60;
+
+  document.getElementById("ageYears").textContent = years;
+  document.getElementById("ageMonths").textContent = months;
+  document.getElementById("ageDays").textContent = days;
+  document.getElementById("ageHours").textContent = hours;
+  document.getElementById("ageMinutes").textContent = minutes;
+  document.getElementById("ageSeconds").textContent = seconds;
+}
+
+setInterval(updateAge, 1000);
+updateAge();
+
+
+/* ===== NO BUTTON MOVEMENT ===== */
+
+function moveNoButton() {
+  const button = document.getElementById("noBtn");
+
+  if (!button) return;
+
+  const maxX = window.innerWidth - button.offsetWidth;
+  const maxY = window.innerHeight - button.offsetHeight;
+
+  button.style.position = "fixed";
+  button.style.left = Math.random() * Math.max(0, maxX) + "px";
+  button.style.top = Math.random() * Math.max(0, maxY) + "px";
 }
 
 </script>
