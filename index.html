@@ -179,9 +179,47 @@ audio{width:100%;margin:8px 0}
 
 // ===== NEW BIRTHDAY COUNTDOWN =====
 
-let now = new Date();
-let birthdayYear = now.getFullYear();
-let birthdayTarget = new Date(birthdayYear, 11, 17, 0, 0, 0);
+
+// ===== FIXED BIRTHDAY COUNTDOWN =====
+
+const birthdayTarget = new Date(2026, 11, 17, 0, 0, 0);
+
+function updateCountdown(){
+  const now = new Date();
+  const remaining = birthdayTarget.getTime() - now.getTime();
+
+  const nextButton = document.getElementById('countdownNext');
+
+  if(remaining <= 0){
+    document.getElementById('cdDays').textContent = "00";
+    document.getElementById('cdHours').textContent = "00";
+    document.getElementById('cdMinutes').textContent = "00";
+    document.getElementById('cdSeconds').textContent = "00";
+
+    document.getElementById('countdownMessage').textContent =
+      "Happy Birthday! 🎂💓";
+
+    nextButton.disabled = false;
+    return;
+  }
+
+  nextButton.disabled = true;
+
+  document.getElementById('cdDays').textContent =
+    Math.floor(remaining / 86400000);
+
+  document.getElementById('cdHours').textContent =
+    Math.floor((remaining % 86400000) / 3600000);
+
+  document.getElementById('cdMinutes').textContent =
+    Math.floor((remaining % 3600000) / 60000);
+
+  document.getElementById('cdSeconds').textContent =
+    Math.floor((remaining % 60000) / 1000);
+}
+
+updateCountdown();
+setInterval(updateCountdown,1000);
 
 if(now >= birthdayTarget){
   birthdayTarget = new Date(birthdayYear + 1, 11, 17, 0, 0, 0);
@@ -350,8 +388,8 @@ function moveNoButton(){
         Your special day is almost here! 💓
       </p>
 
-      <button class="btn" id="countdownNext"
-        onclick="showScreen('agePage')" disabled>
+     <button class="btn" id="countdownNext"
+        onclick="if(!this.disabled) showScreen('agePage')" disabled>
         Next →
       </button>
     </div>
