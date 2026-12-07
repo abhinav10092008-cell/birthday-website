@@ -114,14 +114,15 @@
 
 .candles {
   position: absolute;
-  top: -12px;
-  left: 50%;
+  top: -112px;                  /* Pehle -12px tha */
+  left: calc(50% + 45px);      /* Thoda right shift */
   transform: translateX(-50%);
   display: flex;
   justify-content: center;
   gap: 15px;
   z-index: 10;
 }
+    
 .candle {
   width: 13px;
   height: 54px;
