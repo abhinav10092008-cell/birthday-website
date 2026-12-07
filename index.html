@@ -6,6 +6,481 @@
 <meta name="theme-color" content="#fff1f6">
 <title>For Bandariyaa 💓 | Birthday Surprise</title>
 <style>
+    /* ===== CAKE CELEBRATION ===== */
+
+#cakePage {
+  background: linear-gradient(135deg,#fff0f5,#ffe0eb,#fff5f8);
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  text-align: center;
+}
+
+.cake-wrapper {
+  width: 100%;
+  max-width: 650px;
+  position: relative;
+  z-index: 2;
+}
+
+.cake-heading {
+  color: #b34e79;
+  font-size: clamp(30px,7vw,48px);
+}
+
+#cakeMessage {
+  color: #99516f;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.cake-scene {
+  height: 340px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  perspective: 1000px;
+}
+  /* SIDE VIEW */
+
+.cake-visual {
+  position: absolute;
+  width: 300px;
+  height: 260px;
+  transition: transform 1s ease, opacity .8s ease;
+  transform-style: preserve-3d;
+}
+
+.cake-plate {
+  position: absolute;
+  bottom: 12px;
+  left: 5px;
+  width: 290px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(#fff,#e7a6bd);
+  box-shadow: 0 8px 18px #a84c7040;
+}
+
+/* LOWER TIER */
+
+.lower-tier {
+  position: absolute;
+  bottom: 42px;
+  left: 30px;
+  width: 240px;
+  height: 105px;
+  background: linear-gradient(90deg,#d982a2,#ffc6d9,#d982a2);
+  border-radius: 12px 12px 25px 25px;
+  box-shadow: 0 9px 15px #9e456b35;
+}
+
+/* UPPER TIER */
+
+.upper-tier {
+  position: absolute;
+  bottom: 145px;
+  left: 75px;
+  width: 150px;
+  height: 75px;
+  background: linear-gradient(90deg,#e99bb7,#fff0f5,#e99bb7);
+  border-radius: 12px 12px 18px 18px;
+  box-shadow: 0 6px 12px #9e456b30;
+}
+
+.tier-icing {
+  position: absolute;
+  top: -12px;
+  left: 0;
+  width: 100%;
+  height: 27px;
+  background: #fff8fa;
+  border-radius: 50%;
+  box-shadow: 0 4px 7px #b85b7b25;
+}
+
+.tier-decoration {
+  position: absolute;
+  width: 100%;
+  top: 42%;
+  text-align: center;
+  color: #fff8fb;
+  font-size: 19px;
+  letter-spacing: 5px;
+}
+
+/* FOUR REALISTIC-LOOKING CANDLES */
+
+.candles {
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 17px;
+  z-index: 5;
+}
+
+.candle {
+  width: 13px;
+  height: 54px;
+  position: relative;
+  border-radius: 4px;
+  background: repeating-linear-gradient(
+    45deg,
+    #fff 0px,
+    #fff 5px,
+    #e98cad 5px,
+    #e98cad 9px
+  );
+  box-shadow: inset -3px 0 4px #a94f7130,
+              2px 3px 5px #63304430;
+}
+
+.flame {
+  position: absolute;
+  width: 13px;
+  height: 22px;
+  top: -24px;
+  left: 0;
+  border-radius: 50% 50% 50% 50%;
+  background: radial-gradient(
+    ellipse at 50% 70%,
+    #fff8c9 0 20%,
+    #ffb52e 45%,
+    #ff702c 80%
+  );
+  box-shadow: 0 0 10px #ffb52e,
+              0 0 22px #ff8c32;
+  animation: flameMove .7s infinite alternate;
+  transform-origin: bottom center;
+}
+
+@keyframes flameMove {
+  from { transform: rotate(-7deg) scale(.95); }
+  to { transform: rotate(7deg) scale(1.08); }
+}
+
+#cakePage.candle-out .flame {
+  opacity: 0;
+  transform: scale(0);
+  transition: .3s;
+}
+
+/* TOP-DOWN CAKE */
+
+.top-cake {
+  position: absolute;
+  width: 270px;
+  height: 270px;
+  border-radius: 50%;
+  background: radial-gradient(circle,#fff5f8 0 56%,#e9a3bc 57% 65%,#c96c91 66% 100%);
+  box-shadow: 0 12px 30px #a84c7040;
+  opacity: 0;
+  transform: translateX(130px) rotate(90deg) scale(.5);
+  transition: all 1s ease;
+  overflow: visible;
+}
+
+.cream-ring {
+  position: absolute;
+  inset: 19px;
+  border-radius: 50%;
+  border: 8px dotted #fff;
+  box-shadow: 0 0 0 3px #f2c6d6;
+}
+
+.strawberries {
+  position: absolute;
+  inset: 0;
+}
+
+.strawberries span {
+  position: absolute;
+  font-size: 31px;
+}
+
+.strawberries span:nth-child(1) {
+  top: 12px; left: 115px;
+}
+.strawberries span:nth-child(2) {
+  top: 65px; right: 15px;
+}
+.strawberries span:nth-child(3) {
+  bottom: 40px; right: 25px;
+}
+.strawberries span:nth-child(4) {
+  bottom: 10px; left: 110px;
+}
+.strawberries span:nth-child(5) {
+  top: 65px; left: 15px;
+}
+.strawberries span:nth-child(6) {
+  bottom: 40px; left: 25px;
+}
+
+.cake-center {
+  position: absolute;
+  inset: 75px;
+  border-radius: 50%;
+  background: radial-gradient(circle,#fff 0 60%,#ffe5ed);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #b34e79;
+  font-size: 13px;
+  font-style: italic;
+  box-shadow: inset 0 0 12px #e9a3bc;
+}
+
+.cake-center span:first-child,
+.cake-center span:last-child {
+  font-size: 20px;
+}
+
+/* SLIDE TO TOP VIEW */
+
+#cakePage.top-view .cake-visual {
+  opacity: 0;
+  transform: translateX(-160px) rotate(-25deg) scale(.5);
+}
+
+#cakePage.top-view .top-cake {
+  opacity: 1;
+  transform: translateX(0) rotate(0) scale(1);
+}
+
+/* CUT SLICE */
+
+.cut-slice {
+  position: absolute;
+  right: -15px;
+  top: 85px;
+  font-size: 0;
+  opacity: 0;
+  transform: translate(0,0);
+  transition: all 1s ease;
+  z-index: 5;
+}
+
+#cakePage.cake-cut .top-cake {
+  transform: translateX(-20px) scale(.92);
+}
+
+#cakePage.cake-cut .cut-slice {
+  font-size: 65px;
+  opacity: 1;
+  transform: translate(55px,-45px) rotate(25deg);
+}
+
+/* PARTY POPPERS */
+
+.party-side {
+  position: absolute;
+  top: 48%;
+  width: 100px;
+  height: 150px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.left-party { left: 0; }
+.right-party { right: 0; }
+
+.confetti {
+  position: absolute;
+  font-size: 22px;
+  animation: popConfetti 1.6s ease-out forwards;
+}
+
+@keyframes popConfetti {
+  0% {
+    opacity: 1;
+    transform: translate(0,0) rotate(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--move-x),var(--move-y))
+               rotate(720deg);
+  }
+}
+
+.cake-hint {
+  color: #c05a83;
+  font-size: 15px;
+  animation: cakePulse 1.5s infinite;
+}
+
+@keyframes cakePulse {
+  50% { opacity: .5; }
+}
+
+@media(max-width:450px) {
+  .cake-visual {
+    transform: scale(.85);
+  }
+
+  #cakePage.top-view .cake-visual {
+    transform: translateX(-160px) rotate(-25deg) scale(.4);
+  }
+
+  .top-cake {
+    transform: translateX(100px) rotate(90deg) scale(.65);
+  }
+
+  #cakePage.top-view .top-cake {
+    transform: translateX(0) rotate(0) scale(.85);
+  }
+}
+  
+#passwordPage {
+  position: relative;
+  overflow: hidden;
+}
+
+#passwordParty {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.password-confetti {
+  position: absolute;
+  top: 40%;
+  font-size: 27px;
+  animation: passwordPop 1.8s ease-out forwards;
+}
+
+@keyframes passwordPop {
+  0% {
+    opacity: 1;
+    transform: translate(0,0) scale(.5) rotate(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--x),var(--y))
+      scale(1.5) rotate(500deg);
+  }
+}
+  #cakePage {
+  background: linear-gradient(135deg,#fff0f6,#ffe1ed);
+  cursor: pointer;
+}
+
+.cake-wrapper {
+  text-align: center;
+  width: 100%;
+  max-width: 650px;
+  margin: auto;
+}
+
+.cake-heading {
+  font-size: clamp(2.5rem,8vw,4rem);
+  color: #a64d73;
+  font-weight: normal;
+}
+
+#cakeMessage {
+  color: #916d7e;
+  line-height: 1.8;
+}
+
+.cake-scene {
+  position: relative;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cake-visual {
+  position: relative;
+  width: 240px;
+  height: 180px;
+  transition: transform .8s;
+}
+
+.cake-plate {
+  position: absolute;
+  bottom: 0;
+  left: -20px;
+  width: 280px;
+  height: 18px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 5px 12px #a64d7330;
+}
+
+.cake-body {
+  position: absolute;
+  bottom: 15px;
+  width: 240px;
+  height: 105px;
+  background: #d47c9d;
+  border-radius: 15px 15px 10px 10px;
+  box-shadow: inset 0 -12px #b85a80;
+}
+
+.cake-top {
+  position: absolute;
+  top: -12px;
+  width: 100%;
+  height: 28px;
+  border-radius: 50%;
+  background: #fff1f6;
+}
+
+.cake-icing {
+  position: absolute;
+  top: 5px;
+  width: 100%;
+  height: 15px;
+  background: #ffe3ed;
+}
+
+.cake-decor {
+  position: absolute;
+  top: 40px;
+  width: 100%;
+  text-align: center;
+  color: white;
+  font-size: 22px;
+}
+
+.candle {
+  position: absolute;
+  width: 12px;
+  height: 48px;
+  background: repeating-linear-gradient(
+    45deg,#fff,#fff 5px,#e9a1bb 5px,#e9a1bb 10px
+  );
+  left: 114px;
+  top: 15px;
+}
+
+.flame {
+  position: absolute;
+  width: 17px;
+  height: 24px;
+  background: orange;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  top: -25px;
+  left: -2px;
+  box-shadow: 0 0 20px orange;
+}
+
+.cake-slice {
+  position: absolute;
+  font-size: 55px;
+  opacity: 0;
+  right: 10%;
+  bottom: 45px;
+  transition: .8s;
+}
 :root{
   --rose:#c85d86;--rose-dark:#984363;--blush:#fff1f6;--paper:#fffaf9;
   --ink:#58394a;--muted:#916d7e;--line:#f0cad9;--gold:#d7a76b;
@@ -238,229 +713,11 @@ audio{width:100%;margin:8px 0}
   .age-details{grid-template-columns:repeat(2,1fr)}
 }
 
-// ===== NEW BIRTHDAY COUNTDOWN =====
 
-
-// ===== FIXED BIRTHDAY COUNTDOWN =====
-
-
-// ===== PAGE NAVIGATION =====
-
-function showScreen(screenId){
-  document.querySelectorAll('.screen').forEach(page=>{
-    page.classList.remove('active');
-  });
-
-  const page = document.getElementById(screenId);
-
-  if(page){
-    page.classList.add('active');
-    window.scrollTo({top:0,behavior:'smooth'});
-  }
-}
-
-
-// ===== TIME ON EARTH CALCULATOR =====
-
-function updateAge(){
-  const birth = new Date(2009, 11, 17, 7, 20, 0);
-  const current = new Date();
-
-  if(current < birth) return;
-
-  let cursor = new Date(birth);
-
-  let years = current.getFullYear() - cursor.getFullYear();
-  cursor.setFullYear(cursor.getFullYear() + years);
-
-  if(cursor > current){
-    years--;
-    cursor = new Date(birth);
-    cursor.setFullYear(cursor.getFullYear() + years);
-  }
-
-  let months = 0;
-
-  while(true){
-    const next = new Date(cursor);
-    next.setMonth(next.getMonth() + 1);
-
-    if(next > current) break;
-
-    cursor = next;
-    months++;
-  }
-
-  let remaining = current - cursor;
-
-  const days = Math.floor(remaining / 86400000);
-  remaining %= 86400000;
-
-  const hours = Math.floor(remaining / 3600000);
-  remaining %= 3600000;
-
-  const minutes = Math.floor(remaining / 60000);
-  const seconds = Math.floor((remaining % 60000) / 1000);
-
-  document.getElementById('ageYears').textContent = years;
-  document.getElementById('ageMonths').textContent = months;
-  document.getElementById('ageDays').textContent = days;
-  document.getElementById('ageHours').textContent = hours;
-  document.getElementById('ageMinutes').textContent = minutes;
-  document.getElementById('ageSeconds').textContent = seconds;
-}
-
-updateAge();
-setInterval(updateAge, 1000);
-
-
-// ===== NO BUTTON MOVEMENT =====
-
-function moveNoButton(){
-  const button = document.getElementById('noButton');
-  const area = document.getElementById('questionActions');
-
-  const maxX = Math.max(0, area.clientWidth - button.offsetWidth - 10);
-  const maxY = Math.max(0, area.clientHeight - button.offsetHeight - 10);
-
-  const yes = document.getElementById('yesButton');
-
-  let x, y, attempts = 0;
-
-  do{
-    x = 5 + Math.random() * Math.max(0, maxX - 5);
-    y = 5 + Math.random() * Math.max(0, maxY - 5);
-    attempts++;
-  }while(
-    attempts < 30 &&
-    Math.abs(x + button.offsetWidth/2 -
-      (yes.offsetLeft + yes.offsetWidth/2)) < 100 &&
-    Math.abs(y - yes.offsetTop) < 65
-  );
-
-  button.style.left = x + 'px';
-  button.style.top = y + 'px';
-}
  
  
 /* ===== CAKE DESIGN ===== */
 
-#cakePage {
-  background: linear-gradient(135deg,#fff0f6,#ffe1ed);
-  cursor: pointer;
-}
-
-.cake-wrapper {
-  text-align: center;
-  width: 100%;
-  max-width: 650px;
-  margin: auto;
-}
-
-.cake-heading {
-  font-size: clamp(2.5rem,8vw,4rem);
-  color: #a64d73;
-  font-weight: normal;
-}
-
-#cakeMessage {
-  color: #916d7e;
-  line-height: 1.8;
-}
-
-.cake-scene {
-  position: relative;
-  height: 300px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.cake-visual {
-  position: relative;
-  width: 240px;
-  height: 180px;
-  transition: transform .8s;
-}
-
-.cake-plate {
-  position: absolute;
-  bottom: 0;
-  left: -20px;
-  width: 280px;
-  height: 18px;
-  background: #fff;
-  border-radius: 50%;
-  box-shadow: 0 5px 12px #a64d7330;
-}
-
-.cake-body {
-  position: absolute;
-  bottom: 15px;
-  width: 240px;
-  height: 105px;
-  background: #d47c9d;
-  border-radius: 15px 15px 10px 10px;
-  box-shadow: inset 0 -12px #b85a80;
-}
-
-.cake-top {
-  position: absolute;
-  top: -12px;
-  width: 100%;
-  height: 28px;
-  border-radius: 50%;
-  background: #fff1f6;
-}
-
-.cake-icing {
-  position: absolute;
-  top: 5px;
-  width: 100%;
-  height: 15px;
-  background: #ffe3ed;
-}
-
-.cake-decor {
-  position: absolute;
-  top: 40px;
-  width: 100%;
-  text-align: center;
-  color: white;
-  font-size: 22px;
-}
-
-.candle {
-  position: absolute;
-  width: 12px;
-  height: 48px;
-  background: repeating-linear-gradient(
-    45deg,#fff,#fff 5px,#e9a1bb 5px,#e9a1bb 10px
-  );
-  left: 114px;
-  top: 15px;
-}
-
-.flame {
-  position: absolute;
-  width: 17px;
-  height: 24px;
-  background: orange;
-  border-radius: 50% 50% 50% 0;
-  transform: rotate(-45deg);
-  top: -25px;
-  left: -2px;
-  box-shadow: 0 0 20px orange;
-}
-
-.cake-slice {
-  position: absolute;
-  font-size: 55px;
-  opacity: 0;
-  right: 10%;
-  bottom: 45px;
-  transition: .8s;
-}
 
 #cakePage.candle-out .flame {
   display: none;
@@ -524,7 +781,7 @@ function moveNoButton(){
 
 
 <!-- NEW PAGE 1: TIME ON EARTH -->
-<section class="screen active" id="agePage">
+<section class="screen" id="agePage">
   <div class="wrap center">
     <div class="eyebrow">A beautiful journey began</div>
     <h1 class="page-heading">Your Time on Earth 🌍</h1>
@@ -791,7 +1048,9 @@ function moveNoButton(){
 </section>
 
 
+
 <script>
+  
   
 /* ===== PASSWORD UNLOCK ===== */
 
@@ -842,7 +1101,7 @@ function unlockWebsite() {
 
     party.innerHTML = "";
 
-    showScreen("countdownPage");
+    showScreen("agePage");
 
   }, 1900);
 }
@@ -1257,329 +1516,7 @@ function cakeNext() {
 }
 
 
-/* SIDE VIEW */
 
-.cake-visual {
-  position: absolute;
-  width: 300px;
-  height: 260px;
-  transition: transform 1s ease, opacity .8s ease;
-  transform-style: preserve-3d;
-}
-
-.cake-plate {
-  position: absolute;
-  bottom: 12px;
-  left: 5px;
-  width: 290px;
-  height: 30px;
-  border-radius: 50%;
-  background: linear-gradient(#fff,#e7a6bd);
-  box-shadow: 0 8px 18px #a84c7040;
-}
-
-/* LOWER TIER */
-
-.lower-tier {
-  position: absolute;
-  bottom: 42px;
-  left: 30px;
-  width: 240px;
-  height: 105px;
-  background: linear-gradient(90deg,#d982a2,#ffc6d9,#d982a2);
-  border-radius: 12px 12px 25px 25px;
-  box-shadow: 0 9px 15px #9e456b35;
-}
-
-/* UPPER TIER */
-
-.upper-tier {
-  position: absolute;
-  bottom: 145px;
-  left: 75px;
-  width: 150px;
-  height: 75px;
-  background: linear-gradient(90deg,#e99bb7,#fff0f5,#e99bb7);
-  border-radius: 12px 12px 18px 18px;
-  box-shadow: 0 6px 12px #9e456b30;
-}
-
-.tier-icing {
-  position: absolute;
-  top: -12px;
-  left: 0;
-  width: 100%;
-  height: 27px;
-  background: #fff8fa;
-  border-radius: 50%;
-  box-shadow: 0 4px 7px #b85b7b25;
-}
-
-.tier-decoration {
-  position: absolute;
-  width: 100%;
-  top: 42%;
-  text-align: center;
-  color: #fff8fb;
-  font-size: 19px;
-  letter-spacing: 5px;
-}
-
-/* FOUR REALISTIC-LOOKING CANDLES */
-
-.candles {
-  position: absolute;
-  top: 15px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 17px;
-  z-index: 5;
-}
-
-.candle {
-  width: 13px;
-  height: 54px;
-  position: relative;
-  border-radius: 4px;
-  background: repeating-linear-gradient(
-    45deg,
-    #fff 0px,
-    #fff 5px,
-    #e98cad 5px,
-    #e98cad 9px
-  );
-  box-shadow: inset -3px 0 4px #a94f7130,
-              2px 3px 5px #63304430;
-}
-
-.flame {
-  position: absolute;
-  width: 13px;
-  height: 22px;
-  top: -24px;
-  left: 0;
-  border-radius: 50% 50% 50% 50%;
-  background: radial-gradient(
-    ellipse at 50% 70%,
-    #fff8c9 0 20%,
-    #ffb52e 45%,
-    #ff702c 80%
-  );
-  box-shadow: 0 0 10px #ffb52e,
-              0 0 22px #ff8c32;
-  animation: flameMove .7s infinite alternate;
-  transform-origin: bottom center;
-}
-
-@keyframes flameMove {
-  from { transform: rotate(-7deg) scale(.95); }
-  to { transform: rotate(7deg) scale(1.08); }
-}
-
-#cakePage.candle-out .flame {
-  opacity: 0;
-  transform: scale(0);
-  transition: .3s;
-}
-
-/* TOP-DOWN CAKE */
-
-.top-cake {
-  position: absolute;
-  width: 270px;
-  height: 270px;
-  border-radius: 50%;
-  background: radial-gradient(circle,#fff5f8 0 56%,#e9a3bc 57% 65%,#c96c91 66% 100%);
-  box-shadow: 0 12px 30px #a84c7040;
-  opacity: 0;
-  transform: translateX(130px) rotate(90deg) scale(.5);
-  transition: all 1s ease;
-  overflow: visible;
-}
-
-.cream-ring {
-  position: absolute;
-  inset: 19px;
-  border-radius: 50%;
-  border: 8px dotted #fff;
-  box-shadow: 0 0 0 3px #f2c6d6;
-}
-
-.strawberries {
-  position: absolute;
-  inset: 0;
-}
-
-.strawberries span {
-  position: absolute;
-  font-size: 31px;
-}
-
-.strawberries span:nth-child(1) {
-  top: 12px; left: 115px;
-}
-.strawberries span:nth-child(2) {
-  top: 65px; right: 15px;
-}
-.strawberries span:nth-child(3) {
-  bottom: 40px; right: 25px;
-}
-.strawberries span:nth-child(4) {
-  bottom: 10px; left: 110px;
-}
-.strawberries span:nth-child(5) {
-  top: 65px; left: 15px;
-}
-.strawberries span:nth-child(6) {
-  bottom: 40px; left: 25px;
-}
-
-.cake-center {
-  position: absolute;
-  inset: 75px;
-  border-radius: 50%;
-  background: radial-gradient(circle,#fff 0 60%,#ffe5ed);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  color: #b34e79;
-  font-size: 13px;
-  font-style: italic;
-  box-shadow: inset 0 0 12px #e9a3bc;
-}
-
-.cake-center span:first-child,
-.cake-center span:last-child {
-  font-size: 20px;
-}
-
-/* SLIDE TO TOP VIEW */
-
-#cakePage.top-view .cake-visual {
-  opacity: 0;
-  transform: translateX(-160px) rotate(-25deg) scale(.5);
-}
-
-#cakePage.top-view .top-cake {
-  opacity: 1;
-  transform: translateX(0) rotate(0) scale(1);
-}
-
-/* CUT SLICE */
-
-.cut-slice {
-  position: absolute;
-  right: -15px;
-  top: 85px;
-  font-size: 0;
-  opacity: 0;
-  transform: translate(0,0);
-  transition: all 1s ease;
-  z-index: 5;
-}
-
-#cakePage.cake-cut .top-cake {
-  transform: translateX(-20px) scale(.92);
-}
-
-#cakePage.cake-cut .cut-slice {
-  font-size: 65px;
-  opacity: 1;
-  transform: translate(55px,-45px) rotate(25deg);
-}
-
-/* PARTY POPPERS */
-
-.party-side {
-  position: absolute;
-  top: 48%;
-  width: 100px;
-  height: 150px;
-  pointer-events: none;
-  z-index: 10;
-}
-
-.left-party { left: 0; }
-.right-party { right: 0; }
-
-.confetti {
-  position: absolute;
-  font-size: 22px;
-  animation: popConfetti 1.6s ease-out forwards;
-}
-
-@keyframes popConfetti {
-  0% {
-    opacity: 1;
-    transform: translate(0,0) rotate(0);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(var(--move-x),var(--move-y))
-               rotate(720deg);
-  }
-}
-
-.cake-hint {
-  color: #c05a83;
-  font-size: 15px;
-  animation: cakePulse 1.5s infinite;
-}
-
-@keyframes cakePulse {
-  50% { opacity: .5; }
-}
-
-@media(max-width:450px) {
-  .cake-visual {
-    transform: scale(.85);
-  }
-
-  #cakePage.top-view .cake-visual {
-    transform: translateX(-160px) rotate(-25deg) scale(.4);
-  }
-
-  .top-cake {
-    transform: translateX(100px) rotate(90deg) scale(.65);
-  }
-
-  #cakePage.top-view .top-cake {
-    transform: translateX(0) rotate(0) scale(.85);
-  }
-}
-  
-#passwordPage {
-  position: relative;
-  overflow: hidden;
-}
-
-#passwordParty {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 20;
-}
-
-.password-confetti {
-  position: absolute;
-  top: 40%;
-  font-size: 27px;
-  animation: passwordPop 1.8s ease-out forwards;
-}
-
-@keyframes passwordPop {
-  0% {
-    opacity: 1;
-    transform: translate(0,0) scale(.5) rotate(0);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(var(--x),var(--y))
-      scale(1.5) rotate(500deg);
-  }
-}
 /* ===== PHOTO STACK SLIDER ===== */
 
 let currentPhotoIndex = 0;
@@ -1630,42 +1567,7 @@ function previousPhoto() {
 }
 
 updatePhotoStack();
-  /* ===== CAKE CELEBRATION ===== */
 
-#cakePage {
-  background: linear-gradient(135deg,#fff0f5,#ffe0eb,#fff5f8);
-  overflow: hidden;
-  position: relative;
-  cursor: pointer;
-  text-align: center;
-}
-
-.cake-wrapper {
-  width: 100%;
-  max-width: 650px;
-  position: relative;
-  z-index: 2;
-}
-
-.cake-heading {
-  color: #b34e79;
-  font-size: clamp(30px,7vw,48px);
-}
-
-#cakeMessage {
-  color: #99516f;
-  font-size: 18px;
-  line-height: 1.6;
-}
-
-.cake-scene {
-  height: 340px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: relative;
-  perspective: 1000px;
-}
 </script>
 
 </body>
