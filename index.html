@@ -53,8 +53,69 @@ button{font:inherit}
 .letter .greeting{font-size:clamp(1.9rem,6vw,3.1rem);font-style:italic;color:#b14e79;line-height:1.2;margin-bottom:22px}
 .signature{margin-top:26px;color:#a64d73;font-style:italic;font-size:1.25rem}
 .nav-row{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:24px}
-.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;max-width:690px;margin:28px auto}
-.photo-card{padding:10px 10px 15px;background:#fff;border:1px solid #f3dce5;border-radius:12px;box-shadow:0 10px 28px #70405212;transform:rotate(var(--tilt,0deg));}
+/* ===== PHOTO STACK ===== */
+.gallery {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  height: 535px;
+  margin: 35px auto;
+  perspective: 1000px;
+}
+
+.gallery .photo-card {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: fit-content;
+  padding: 10px 10px 15px;
+  background: #fff;
+  border: 1px solid #f3dce5;
+  border-radius: 12px;
+  box-shadow: 0 10px 28px #70405220;
+  transform-origin: center;
+  transition: transform .65s ease, opacity .65s ease;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gallery .photo-card.is-current {
+  opacity: 1;
+  z-index: 5;
+  transform: translateX(0) rotate(0deg) scale(1);
+  pointer-events: auto;
+}
+
+.gallery .photo-card.is-next {
+  opacity: 1;
+  z-index: 4;
+  transform: translateX(8px) rotate(5deg) scale(.96);
+}
+
+.gallery .photo-card.is-next:nth-child(even) {
+  transform: translateX(-8px) rotate(-5deg) scale(.96);
+}
+
+.gallery .photo-card.is-past {
+  opacity: 0;
+  z-index: 1;
+  transform: translateX(-100%) rotate(-15deg);
+}
+
+.photo-controls {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin: 15px auto 30px;
+}
+
+@media(max-width:520px) {
+  .gallery {
+    max-width: 320px;
+    height: 490px;
+  }
+}
 .photo-frame{aspect-ratio:4/4.5;position:relative;overflow:hidden;border-radius:7px;background:linear-gradient(145deg,#f9dce7,#fff1e8);display:grid;place-items:center}
 .photo-frame img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;display:none}
 .photo-placeholder{text-align:center;color:#a86c86;padding:14px;font-size:.95rem;line-height:1.7}
@@ -424,6 +485,40 @@ function moveNoButton(){
 </head>
 <body>
 
+<!-- PASSWORD PAGE -->
+<section class="screen active" id="passwordPage">
+  <div class="wrap center">
+    <div class="question-box">
+
+      <div style="font-size:55px">🔐</div>
+
+      <h1 class="page-heading">A Little Surprise 💗</h1>
+
+      <p class="page-sub">
+        Enter the secret password to unlock your surprise!
+      </p>
+
+      <input
+        type="password"
+        id="secretPassword"
+        placeholder="Enter password..."
+        style="padding:14px;border:1px solid #e8b5c9;
+        border-radius:12px;width:85%;max-width:300px;
+        text-align:center;font-size:16px;"
+      >
+
+      <p id="passwordError" style="color:#d34d70"></p>
+
+      <button class="btn" onclick="unlockWebsite()">
+        Unlock Surprise 💓
+      </button>
+
+    </div>
+  </div>
+
+  <div id="passwordParty"></div>
+</section>
+
 
 <!-- NEW PAGE 0: COUNTDOWN -->
 
@@ -477,8 +572,8 @@ function moveNoButton(){
 <section class="screen" id="questionPage">
   <div class="wrap center">
     <div class="question-box">
-      <h1 class="page-heading">Did you love me?</h1>
-
+      <h1 class="page-heading">Are you excied to see you Suprise?</h1>
+     <h3 class="page-heading">(Firstly touch "NO" to see Maghic..) </h3>
       <div class="question-actions" id="questionActions">
        <button class="btn" id="yesButton"
   onclick="showScreen('cakePage')">
@@ -503,33 +598,65 @@ function moveNoButton(){
 
     <p id="cakeMessage">
       A little cake, a little happiness 🎂
-      <br>Tap anywhere to blow the candle!
+      <br>Tap anywhere to blow the candles!
     </p>
 
     <div class="cake-scene">
 
+      <!-- SIDE VIEW: TWO-TIER CAKE -->
       <div class="cake-visual" id="cakeVisual">
 
         <div class="cake-plate"></div>
 
-        <div class="cake-body">
-          <div class="cake-top"></div>
-          <div class="cake-icing"></div>
-
-          <div class="cake-decor">♥ ♥ ♥</div>
+        <div class="lower-tier">
+          <div class="tier-icing"></div>
+          <div class="tier-decoration">♡ · ♡ · ♡</div>
         </div>
 
-        <div class="candle">
-          <div class="flame" id="cakeFlame"></div>
+        <div class="upper-tier">
+          <div class="tier-icing"></div>
+          <div class="tier-decoration">✿ ♥ ✿</div>
+        </div>
+
+        <!-- EXACTLY FOUR CANDLES -->
+        <div class="candles">
+          <div class="candle"><span class="flame"></span></div>
+          <div class="candle"><span class="flame"></span></div>
+          <div class="candle"><span class="flame"></span></div>
+          <div class="candle"><span class="flame"></span></div>
         </div>
 
       </div>
 
-      <div class="cake-slice" id="cakeSlice">
-        🍰
+      <!-- TOP-DOWN ROUND CAKE -->
+      <div class="top-cake" id="topCake">
+
+        <div class="cream-ring"></div>
+
+        <div class="strawberries">
+          <span>🍓</span>
+          <span>🍓</span>
+          <span>🍓</span>
+          <span>🍓</span>
+          <span>🍓</span>
+          <span>🍓</span>
+        </div>
+
+        <div class="cake-center">
+          <span>♡</span>
+          <span>Happy Birthday</span>
+          <span>♡</span>
+        </div>
+
+        <div class="cut-slice" id="cutSlice">🍰</div>
+
       </div>
 
     </div>
+
+    <!-- PARTY POPPERS -->
+    <div class="party-side left-party" id="leftParty"></div>
+    <div class="party-side right-party" id="rightParty"></div>
 
     <p class="cake-hint" id="cakeHint">
       Click anywhere to continue ✨
@@ -564,8 +691,8 @@ function moveNoButton(){
       "Vaise hi nazar hathti nhi tumsee, Aur Till walaa tum gaal liye Firtee Hooo..."</b>
       <br><br>
    "Tu Bhagirati si chanchal"<br>"Main Alaknanda sa shant priya,"</br>
-      <br>"Jab Sangam ho Humara"</br>
-      <br>"Tu Bane Ganga or Main Tera Ghat Priye',,,</br>
+      "Jab Sangam ho Humara"
+      "Tu Bane Ganga or Main Tera Ghat Priye",,,
    </b> <h3>Happy Birthday! 🎂</h3>
       <div class="signature">~from Banderr🐵</div>
     </div>
@@ -581,7 +708,8 @@ function moveNoButton(){
   <div class="wrap">
     <div class="center eyebrow">Memories made brighter by you</div>
     <h2 class="page-heading">A little photo album 📸</h2>
-       <div class="gallery">
+      <div class="gallery" id="photoGallery">
+        
   <div class="photo-card" style="--tilt:-1.5deg">
     <div class="photo-frame">
       <img src="Images/1.jpg.jpeg" alt="Memory photo one" style="display:block">
@@ -611,25 +739,31 @@ function moveNoButton(){
   </div>
 </div>
     <div class="center">
-      <button class="btn secondary" id="specialToggle" onclick="toggleSpecial()">(Special Photo 💓)</button>
-    </div>
-    <div class="special-area" id="specialArea">
-      <h3 class="special-title">Happy Birthday Sadakkutna Jiii😁</h3>
-     <div class="photo-card" style="max-width:360px;margin:auto;transform:none">
-  <div class="photo-frame">
-    <img src="Images/special.jpg.jpeg"
-         alt="One more special photo"
-         style="display:block">
-  </div>
-  <label>Tere Aage fike-fike saare sringar h, Main to kya farishte bhi tujh pr Nishar hai...</label>
+     <div class="photo-controls" id="photoControls">
+  <button class="btn secondary" onclick="previousPhoto()">←</button>
+  <button class="btn" onclick="nextPhoto()">Next →</button>
 </div>
-    <div class="nav-row">
-      <button class="btn secondary small" onclick="goToPage(2)">← Back</button>
-      <button class="btn" onclick="goToPage(4)">Next →</button>
-    </div>
-  </div>
-</section>
 
+<div class="special-area" id="specialArea">
+  <h3 class="special-title">Happy Birthday Sadakkutna Jiii😁</h3>
+
+  <div class="photo-card" style="max-width:360px;margin:auto;transform:none">
+    <div class="photo-frame">
+      <img src="Images/special.jpg.jpeg"
+           alt="One more special photo"
+           style="display:block">
+    </div>
+    <label>Tere Aage fike-fike saare sringar h, Main to kya farishte bhi tujh pr Nishar hai...</label>
+  </div>
+</div>
+
+<div class="nav-row">
+  <button class="btn secondary small" onclick="goToPage(2)">← Back</button>
+  <button class="btn" onclick="goToPage(4)">Next →</button>
+</div>
+
+</div>
+</section>
 <!-- PAGE 4: Song at the very end -->
 <section class="screen" id="page4">
   <div class="wrap">
@@ -658,6 +792,71 @@ function moveNoButton(){
 
 
 <script>
+  
+/* ===== PASSWORD UNLOCK ===== */
+
+const WEBSITE_PASSWORD = "1234"; // Change your password here
+
+function unlockWebsite() {
+
+  const input = document.getElementById("secretPassword");
+  const error = document.getElementById("passwordError");
+
+  if (input.value !== WEBSITE_PASSWORD) {
+    error.textContent = "Wrong password! Try again 💗";
+    input.value = "";
+    return;
+  }
+
+  error.textContent = "";
+
+  // PARTY POPPERS
+  const party = document.getElementById("passwordParty");
+  const emojis = ["🎉", "🎊", "✨", "💖", "🌟"];
+
+  for (let i = 0; i < 45; i++) {
+
+    const item = document.createElement("span");
+
+    item.className = "password-confetti";
+    item.textContent =
+      emojis[Math.floor(Math.random() * emojis.length)];
+
+    item.style.left = "50%";
+    item.style.top = "40%";
+
+    item.style.setProperty("--x",
+      (Math.random() * 600 - 300) + "px");
+
+    item.style.setProperty("--y",
+      (Math.random() * 500 - 250) + "px");
+
+    item.style.animationDelay =
+      Math.random() * 0.4 + "s";
+
+    party.appendChild(item);
+  }
+
+  // GO TO COUNTDOWN AFTER CELEBRATION
+  setTimeout(() => {
+
+    party.innerHTML = "";
+
+    showScreen("countdownPage");
+
+  }, 1900);
+}
+
+// ENTER KEY SUPPORT
+document.getElementById("secretPassword")
+  .addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+      unlockWebsite();
+    }
+
+  });
+
 
 /* ===== SCREEN NAVIGATION ===== */
 
@@ -895,11 +1094,95 @@ function moveNoButton() {
   button.style.top =
     Math.random() * Math.max(0, maxY) + "px";
 }
+  /* ===== PARTY POPPER EFFECT ===== */
+
+function launchPartyPoppers() {
+  const left = document.getElementById("leftParty");
+  const right = document.getElementById("rightParty");
+
+  const emojis = ["🎉", "🎊", "✨", "💖", "🌸"];
+
+  [left, right].forEach((side, index) => {
+    side.innerHTML = "";
+
+    for (let i = 0; i < 18; i++) {
+      const piece = document.createElement("span");
+
+      piece.className = "confetti";
+      piece.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+      piece.style.left = Math.random() * 70 + "px";
+      piece.style.top = Math.random() * 100 + "px";
+
+      const direction = index === 0 ? 1 : -1;
+
+      piece.style.setProperty(
+        "--move-x",
+        direction * (50 + Math.random() * 180) + "px"
+      );
+
+      piece.style.setProperty(
+        "--move-y",
+        -(50 + Math.random() * 160) + "px"
+      );
+
+      side.appendChild(piece);
+    }
+  });
+
+  setTimeout(() => {
+    left.innerHTML = "";
+    right.innerHTML = "";
+  }, 1800);
+}
 
 
-/* ===== CAKE CLICK SEQUENCE ===== */
+/* ===== CAKE CELEBRATION SEQUENCE ===== */
 
 let cakeStep = 0;
+
+function firePartyPoppers() {
+
+  const left = document.getElementById("leftParty");
+  const right = document.getElementById("rightParty");
+
+  const decorations = ["🎉", "✨", "🎊", "💖", "🌟"];
+
+  [left, right].forEach(side => {
+
+    side.innerHTML = "";
+
+    for (let i = 0; i < 22; i++) {
+
+      const particle = document.createElement("span");
+
+      particle.className = "confetti";
+
+      particle.textContent =
+        decorations[Math.floor(Math.random() * decorations.length)];
+
+      particle.style.left = Math.random() * 80 + "px";
+      particle.style.top = Math.random() * 80 + "px";
+
+      particle.style.setProperty(
+        "--move-x",
+        (Math.random() * 180 - 90) + "px"
+      );
+
+      particle.style.setProperty(
+        "--move-y",
+        (Math.random() * 220 - 110) + "px"
+      );
+
+      particle.style.animationDelay = Math.random() * .35 + "s";
+
+      side.appendChild(particle);
+
+      setTimeout(() => particle.remove(), 2200);
+    }
+
+  });
+}
 
 function cakeNext() {
 
@@ -909,34 +1192,62 @@ function cakeNext() {
 
   if (cakeStep === 0) {
 
+    // FIRST TAP: BLOW OUT CANDLES
+
     page.classList.add("candle-out");
 
-    message.textContent = "Yay! Your wish is on its way! 💗";
-    hint.textContent = "Tap again to see your cake from above ✨";
+    launchPartyPoppers();
+
+    message.textContent =
+      "Yay! Make a beautiful birthday wish! 💗";
+
+    hint.textContent =
+      "Tap again to see your cake from above ✨";
 
   }
 
   else if (cakeStep === 1) {
 
+    // SECOND TAP: TOP-DOWN TRANSFORMATION
+
     page.classList.add("top-view");
 
-    message.textContent = "A beautiful cake, just for you! 🎂";
-    hint.textContent = "Tap again to cut your cake 🍰";
+    message.textContent =
+      "A beautiful cake, made with love! 🎂";
+
+    hint.textContent =
+      "Tap again to cut your birthday cake 🍰";
 
   }
 
   else if (cakeStep === 2) {
 
+    // THIRD TAP: CUT THE CAKE
+
     page.classList.add("cake-cut");
 
-    message.textContent = "One sweet slice of happiness! 💕";
-    hint.textContent = "One last tap for your birthday surprise! ✨";
+    firePartyPoppers();
+
+    message.textContent =
+      "One sweet slice of happiness! 💕";
+
+    hint.textContent =
+      "Happy Birthday! Enjoy your cake! 🎉";
 
   }
 
   else if (cakeStep === 3) {
 
+    // FINISH
+
     showScreen("page1");
+
+    page.classList.remove(
+      "candle-out",
+      "top-view",
+      "cake-cut"
+    );
+
     cakeStep = 0;
     return;
 
@@ -945,6 +1256,416 @@ function cakeNext() {
   cakeStep++;
 }
 
+
+/* SIDE VIEW */
+
+.cake-visual {
+  position: absolute;
+  width: 300px;
+  height: 260px;
+  transition: transform 1s ease, opacity .8s ease;
+  transform-style: preserve-3d;
+}
+
+.cake-plate {
+  position: absolute;
+  bottom: 12px;
+  left: 5px;
+  width: 290px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(#fff,#e7a6bd);
+  box-shadow: 0 8px 18px #a84c7040;
+}
+
+/* LOWER TIER */
+
+.lower-tier {
+  position: absolute;
+  bottom: 42px;
+  left: 30px;
+  width: 240px;
+  height: 105px;
+  background: linear-gradient(90deg,#d982a2,#ffc6d9,#d982a2);
+  border-radius: 12px 12px 25px 25px;
+  box-shadow: 0 9px 15px #9e456b35;
+}
+
+/* UPPER TIER */
+
+.upper-tier {
+  position: absolute;
+  bottom: 145px;
+  left: 75px;
+  width: 150px;
+  height: 75px;
+  background: linear-gradient(90deg,#e99bb7,#fff0f5,#e99bb7);
+  border-radius: 12px 12px 18px 18px;
+  box-shadow: 0 6px 12px #9e456b30;
+}
+
+.tier-icing {
+  position: absolute;
+  top: -12px;
+  left: 0;
+  width: 100%;
+  height: 27px;
+  background: #fff8fa;
+  border-radius: 50%;
+  box-shadow: 0 4px 7px #b85b7b25;
+}
+
+.tier-decoration {
+  position: absolute;
+  width: 100%;
+  top: 42%;
+  text-align: center;
+  color: #fff8fb;
+  font-size: 19px;
+  letter-spacing: 5px;
+}
+
+/* FOUR REALISTIC-LOOKING CANDLES */
+
+.candles {
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 17px;
+  z-index: 5;
+}
+
+.candle {
+  width: 13px;
+  height: 54px;
+  position: relative;
+  border-radius: 4px;
+  background: repeating-linear-gradient(
+    45deg,
+    #fff 0px,
+    #fff 5px,
+    #e98cad 5px,
+    #e98cad 9px
+  );
+  box-shadow: inset -3px 0 4px #a94f7130,
+              2px 3px 5px #63304430;
+}
+
+.flame {
+  position: absolute;
+  width: 13px;
+  height: 22px;
+  top: -24px;
+  left: 0;
+  border-radius: 50% 50% 50% 50%;
+  background: radial-gradient(
+    ellipse at 50% 70%,
+    #fff8c9 0 20%,
+    #ffb52e 45%,
+    #ff702c 80%
+  );
+  box-shadow: 0 0 10px #ffb52e,
+              0 0 22px #ff8c32;
+  animation: flameMove .7s infinite alternate;
+  transform-origin: bottom center;
+}
+
+@keyframes flameMove {
+  from { transform: rotate(-7deg) scale(.95); }
+  to { transform: rotate(7deg) scale(1.08); }
+}
+
+#cakePage.candle-out .flame {
+  opacity: 0;
+  transform: scale(0);
+  transition: .3s;
+}
+
+/* TOP-DOWN CAKE */
+
+.top-cake {
+  position: absolute;
+  width: 270px;
+  height: 270px;
+  border-radius: 50%;
+  background: radial-gradient(circle,#fff5f8 0 56%,#e9a3bc 57% 65%,#c96c91 66% 100%);
+  box-shadow: 0 12px 30px #a84c7040;
+  opacity: 0;
+  transform: translateX(130px) rotate(90deg) scale(.5);
+  transition: all 1s ease;
+  overflow: visible;
+}
+
+.cream-ring {
+  position: absolute;
+  inset: 19px;
+  border-radius: 50%;
+  border: 8px dotted #fff;
+  box-shadow: 0 0 0 3px #f2c6d6;
+}
+
+.strawberries {
+  position: absolute;
+  inset: 0;
+}
+
+.strawberries span {
+  position: absolute;
+  font-size: 31px;
+}
+
+.strawberries span:nth-child(1) {
+  top: 12px; left: 115px;
+}
+.strawberries span:nth-child(2) {
+  top: 65px; right: 15px;
+}
+.strawberries span:nth-child(3) {
+  bottom: 40px; right: 25px;
+}
+.strawberries span:nth-child(4) {
+  bottom: 10px; left: 110px;
+}
+.strawberries span:nth-child(5) {
+  top: 65px; left: 15px;
+}
+.strawberries span:nth-child(6) {
+  bottom: 40px; left: 25px;
+}
+
+.cake-center {
+  position: absolute;
+  inset: 75px;
+  border-radius: 50%;
+  background: radial-gradient(circle,#fff 0 60%,#ffe5ed);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #b34e79;
+  font-size: 13px;
+  font-style: italic;
+  box-shadow: inset 0 0 12px #e9a3bc;
+}
+
+.cake-center span:first-child,
+.cake-center span:last-child {
+  font-size: 20px;
+}
+
+/* SLIDE TO TOP VIEW */
+
+#cakePage.top-view .cake-visual {
+  opacity: 0;
+  transform: translateX(-160px) rotate(-25deg) scale(.5);
+}
+
+#cakePage.top-view .top-cake {
+  opacity: 1;
+  transform: translateX(0) rotate(0) scale(1);
+}
+
+/* CUT SLICE */
+
+.cut-slice {
+  position: absolute;
+  right: -15px;
+  top: 85px;
+  font-size: 0;
+  opacity: 0;
+  transform: translate(0,0);
+  transition: all 1s ease;
+  z-index: 5;
+}
+
+#cakePage.cake-cut .top-cake {
+  transform: translateX(-20px) scale(.92);
+}
+
+#cakePage.cake-cut .cut-slice {
+  font-size: 65px;
+  opacity: 1;
+  transform: translate(55px,-45px) rotate(25deg);
+}
+
+/* PARTY POPPERS */
+
+.party-side {
+  position: absolute;
+  top: 48%;
+  width: 100px;
+  height: 150px;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.left-party { left: 0; }
+.right-party { right: 0; }
+
+.confetti {
+  position: absolute;
+  font-size: 22px;
+  animation: popConfetti 1.6s ease-out forwards;
+}
+
+@keyframes popConfetti {
+  0% {
+    opacity: 1;
+    transform: translate(0,0) rotate(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--move-x),var(--move-y))
+               rotate(720deg);
+  }
+}
+
+.cake-hint {
+  color: #c05a83;
+  font-size: 15px;
+  animation: cakePulse 1.5s infinite;
+}
+
+@keyframes cakePulse {
+  50% { opacity: .5; }
+}
+
+@media(max-width:450px) {
+  .cake-visual {
+    transform: scale(.85);
+  }
+
+  #cakePage.top-view .cake-visual {
+    transform: translateX(-160px) rotate(-25deg) scale(.4);
+  }
+
+  .top-cake {
+    transform: translateX(100px) rotate(90deg) scale(.65);
+  }
+
+  #cakePage.top-view .top-cake {
+    transform: translateX(0) rotate(0) scale(.85);
+  }
+}
+  
+#passwordPage {
+  position: relative;
+  overflow: hidden;
+}
+
+#passwordParty {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.password-confetti {
+  position: absolute;
+  top: 40%;
+  font-size: 27px;
+  animation: passwordPop 1.8s ease-out forwards;
+}
+
+@keyframes passwordPop {
+  0% {
+    opacity: 1;
+    transform: translate(0,0) scale(.5) rotate(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--x),var(--y))
+      scale(1.5) rotate(500deg);
+  }
+}
+/* ===== PHOTO STACK SLIDER ===== */
+
+let currentPhotoIndex = 0;
+
+function updatePhotoStack() {
+  const photos = document.querySelectorAll("#photoGallery .photo-card");
+
+  photos.forEach((photo, index) => {
+    photo.classList.remove("is-current", "is-next", "is-past");
+
+    if (index === currentPhotoIndex) {
+      photo.classList.add("is-current");
+    } 
+    else if (index === currentPhotoIndex + 1) {
+      photo.classList.add("is-next");
+    } 
+    else {
+      photo.classList.add("is-past");
+    }
+  });
+}
+
+function nextPhoto() {
+  const photos = document.querySelectorAll("#photoGallery .photo-card");
+
+  if (currentPhotoIndex < photos.length - 1) {
+    currentPhotoIndex++;
+    updatePhotoStack();
+  } 
+  else {
+    document.getElementById("photoGallery").style.display = "none";
+    document.getElementById("photoControls").style.display = "none";
+
+    document.getElementById("specialArea").classList.add("show");
+
+    document.getElementById("specialArea").scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  }
+}
+
+function previousPhoto() {
+  if (currentPhotoIndex > 0) {
+    currentPhotoIndex--;
+    updatePhotoStack();
+  }
+}
+
+updatePhotoStack();
+  /* ===== CAKE CELEBRATION ===== */
+
+#cakePage {
+  background: linear-gradient(135deg,#fff0f5,#ffe0eb,#fff5f8);
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  text-align: center;
+}
+
+.cake-wrapper {
+  width: 100%;
+  max-width: 650px;
+  position: relative;
+  z-index: 2;
+}
+
+.cake-heading {
+  color: #b34e79;
+  font-size: clamp(30px,7vw,48px);
+}
+
+#cakeMessage {
+  color: #99516f;
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.cake-scene {
+  height: 340px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  perspective: 1000px;
+}
 </script>
 
 </body>
